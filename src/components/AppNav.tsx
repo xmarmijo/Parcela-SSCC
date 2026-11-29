@@ -10,7 +10,7 @@ export function AppNav() {
   return (
     <nav className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#2C5F8A] px-5 py-3 shadow-lg">
       <Link href="/" className="flex items-center gap-2">
-        <img src="/logo-sscc-full.png" alt="SSCC" className="h-8 object-contain" />
+        <img src="/logo-sscc-full.png" alt="SSCC" className="h-10 object-contain" />
       </Link>
       <div className="flex flex-wrap items-center gap-1 text-sm">
         {isAdmin && (

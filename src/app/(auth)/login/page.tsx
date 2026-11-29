@@ -158,6 +158,9 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-[#FFFFFF]">
+      <div className="absolute top-6 left-1/2 -translate-x-1/2">
+        <img src="/logo-sscc-full.png" alt="SSCC" className="h-12 object-contain" />
+      </div>
       <Suspense fallback={<div className="text-gray-600">Cargando formulario...</div>}>
         <LoginForm />
       </Suspense>

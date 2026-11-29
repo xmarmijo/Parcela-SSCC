@@ -104,6 +104,9 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-[#FFFFFF]">
+      <div className="absolute top-6 left-1/2 -translate-x-1/2">
+        <img src="/logo-sscc-full.png" alt="SSCC" className="h-12 object-contain" />
+      </div>
       <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-gray-900">
