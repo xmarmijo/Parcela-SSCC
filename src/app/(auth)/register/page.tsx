@@ -103,19 +103,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F4FCFF] dark:bg-gray-950">
-      <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-sm border border-gray-100 dark:bg-gray-900 dark:border-gray-800">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F4FCFF]">
+      <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+          <h1 className="text-2xl font-bold text-gray-900">
             Crear Cuenta de Socio
           </h1>
-          <p className="text-sm text-gray-500 mt-1 dark:text-gray-400">
+          <p className="text-sm text-gray-500 mt-1">
             Regístrate para reservar en la Parcela SSCC con tu núcleo familiar
           </p>
         </div>
 
         {serverError && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200 dark:bg-red-950 dark:text-red-300 dark:border-red-800">
+          <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200">
             {serverError}
           </div>
         )}
@@ -124,7 +124,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Correo electrónico
             </label>
@@ -134,7 +134,7 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white"
               placeholder="socio@ejemplo.cl"
             />
             {errors.email && (
@@ -145,7 +145,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Contraseña
             </label>
@@ -155,7 +155,7 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white"
               placeholder="Mínimo 6 caracteres"
             />
             {errors.password && (
@@ -166,7 +166,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+              className="block text-sm font-medium text-gray-700 mb-1"
             >
               Confirmar contraseña
             </label>
@@ -176,7 +176,7 @@ export default function RegisterPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white"
               placeholder="Repite tu contraseña"
             />
             {errors.confirmPassword && (
@@ -195,11 +195,11 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+        <div className="mt-6 text-center text-sm text-gray-600">
           ¿Ya tienes una cuenta?{" "}
           <Link
             href="/login"
-            className="font-medium text-[#2C5F8A] hover:text-emerald-500 hover:underline dark:text-emerald-400"
+            className="font-medium text-[#2C5F8A] hover:text-emerald-500 hover:underline"
           >
             Inicia sesión aquí
           </Link>

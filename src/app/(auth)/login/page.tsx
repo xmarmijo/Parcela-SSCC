@@ -68,24 +68,24 @@ function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-sm border border-gray-100 dark:bg-gray-900 dark:border-gray-800">
+    <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-sm border border-gray-100">
       <div className="text-center mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+        <h1 className="text-2xl font-bold text-gray-900">
           Iniciar Sesión
         </h1>
-        <p className="text-sm text-gray-500 mt-1 dark:text-gray-400">
+        <p className="text-sm text-gray-500 mt-1">
           Accede al sistema de reservas de la Parcela SSCC
         </p>
       </div>
 
       {registered && (
-        <div className="mb-4 p-3 rounded-lg bg-[#10b981]/5 text-[#059669] text-sm border border-green-200 dark:bg-green-950 dark:text-green-300 dark:border-green-800">
+        <div className="mb-4 p-3 rounded-lg bg-[#10b981]/5 text-[#059669] text-sm border border-green-200">
           ¡Cuenta creada con éxito! Ahora puedes iniciar sesión.
         </div>
       )}
 
       {serverError && (
-        <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200 dark:bg-red-950 dark:text-red-300 dark:border-red-800">
+        <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200">
           {serverError}
         </div>
       )}
@@ -94,7 +94,7 @@ function LoginForm() {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            className="block text-sm font-medium text-gray-700 mb-1"
           >
             Correo electrónico
           </label>
@@ -104,7 +104,7 @@ function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white"
             placeholder="socio@ejemplo.cl"
           />
           {errors.email && (
@@ -115,7 +115,7 @@ function LoginForm() {
         <div>
           <label
             htmlFor="password"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            className="block text-sm font-medium text-gray-700 mb-1"
           >
             Contraseña
           </label>
@@ -125,7 +125,7 @@ function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white"
             placeholder="••••••••"
           />
           {errors.password && (
@@ -142,11 +142,11 @@ function LoginForm() {
         </button>
       </form>
 
-      <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+      <div className="mt-6 text-center text-sm text-gray-600">
         ¿No tienes una cuenta aún?{" "}
         <Link
           href="/register"
-          className="font-medium text-[#2C5F8A] hover:text-emerald-500 hover:underline dark:text-emerald-400"
+          className="font-medium text-[#2C5F8A] hover:text-emerald-500 hover:underline"
         >
           Regístrate aquí
         </Link>
@@ -157,7 +157,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F4FCFF] dark:bg-gray-950">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F4FCFF]">
       <Suspense fallback={<div className="text-gray-600">Cargando formulario...</div>}>
         <LoginForm />
       </Suspense>
