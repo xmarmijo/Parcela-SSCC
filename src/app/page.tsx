@@ -29,42 +29,44 @@ export default function Home() {
 
       {/* Hero */}
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-12 text-center sm:pt-20">
-        <span className="inline-block rounded-full bg-[#2C5F8A]/8 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#2C5F8A]">
-          Colegio Sagrados Corazones
-        </span>
-        <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-[#1A3A5C] sm:text-5xl">
-          Reserva tu día en la Parcela SSCC
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-600">
-          Sistema de reservas exclusivo para las familias socias. Elige el día,
-          suma los espacios que necesites y recibe tu pase de acceso con código
-          QR.
-        </p>
+        <div className="rounded-3xl bg-white/80 backdrop-blur-sm p-8 sm:p-12 shadow-lg border border-white/60">
+          <span className="inline-block rounded-full bg-[#2C5F8A]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#2C5F8A]">
+            Colegio Sagrados Corazones
+          </span>
+          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-[#1A3A5C] sm:text-5xl">
+            Reserva tu día en la Parcela SSCC
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-700">
+            Sistema de reservas exclusivo para las familias socias. Elige el día,
+            suma los espacios que necesites y recibe tu pase de acceso con código
+            QR.
+          </p>
 
-        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            href="/reservar"
-            className="btn-primary px-6 py-3 text-base"
-          >
-            Hacer una reserva
-          </Link>
-          <Link
-            href="/login"
-            className="btn-secondary px-6 py-3 text-base"
-          >
-            Ya tengo cuenta
-          </Link>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/reservar"
+              className="btn-primary px-6 py-3 text-base shadow-md"
+            >
+              Hacer una reserva
+            </Link>
+            <Link
+              href="/login"
+              className="btn-secondary px-6 py-3 text-base"
+            >
+              Ya tengo cuenta
+            </Link>
+          </div>
+
+          <p className="mt-4 text-sm text-gray-600">
+            ¿Primera vez?{" "}
+            <Link
+              href="/register"
+              className="font-semibold text-[#2C5F8A] hover:underline"
+            >
+              Crea tu cuenta aquí
+            </Link>
+          </p>
         </div>
-
-        <p className="mt-4 text-sm text-gray-500">
-          ¿Primera vez?{" "}
-          <Link
-            href="/register"
-            className="font-medium text-[#2C5F8A] hover:underline"
-          >
-            Crea tu cuenta aquí
-          </Link>
-        </p>
       </section>
 
       {/* Features */}
