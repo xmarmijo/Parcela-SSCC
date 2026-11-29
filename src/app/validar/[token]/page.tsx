@@ -32,7 +32,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4FCFF] py-10 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
+    <div className="min-h-screen bg-[#FFFFFF] py-10 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
       <div className="w-full max-w-xl">
         {/* Parcela SSCC Header */}
         <div className="text-center mb-8">
@@ -191,7 +191,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
                         (person: any) => (
                           <div
                             key={person.id}
-                            className="flex justify-between text-xs text-gray-700 bg-[#F4FCFF] p-2 rounded"
+                            className="flex justify-between text-xs text-gray-700 bg-[#FFFFFF] p-2 rounded"
                           >
                             <span>{person.fullName}</span>
                             <span className="text-gray-500">
@@ -326,7 +326,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
                         (person: any) => (
                           <div
                             key={person.id}
-                            className="flex justify-between text-xs text-gray-700 bg-[#F4FCFF] p-2 rounded"
+                            className="flex justify-between text-xs text-gray-700 bg-[#FFFFFF] p-2 rounded"
                           >
                             <span className="font-medium">
                               {person.fullName}

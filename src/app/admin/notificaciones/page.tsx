@@ -39,7 +39,7 @@ export default function AdminNotificacionesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4FCFF] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FFFFFF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <AppNav />
         <AdminNav />

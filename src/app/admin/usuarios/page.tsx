@@ -66,7 +66,7 @@ export default function AdminUsuariosPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F4FCFF] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FFFFFF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
@@ -104,7 +104,7 @@ export default function AdminUsuariosPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b bg-[#F4FCFF]">
+                  <tr className="text-left text-gray-500 border-b bg-[#FFFFFF]">
                     <th className="py-2 px-2">Correo</th>
                     <th className="py-2 px-2">Rol</th>
                     <th className="py-2 px-2">RUT</th>

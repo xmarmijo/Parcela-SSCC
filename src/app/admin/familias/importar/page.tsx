@@ -39,7 +39,7 @@ export default function ImportarFamiliasPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4FCFF] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FFFFFF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">

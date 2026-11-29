@@ -123,7 +123,7 @@ export default function ReservaDetallePage() {
   const qrToken = reservation?.qrTokens?.[0]?.token;
 
   return (
-    <div className="min-h-screen bg-[#F4FCFF] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#FFFFFF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
 
@@ -164,7 +164,7 @@ export default function ReservaDetallePage() {
                     })}
                   </p>
                 </div>
-                <span className="rounded-full border border-gray-200 bg-[#F4FCFF] px-3 py-1 text-xs font-medium text-gray-700">
+                <span className="rounded-full border border-gray-200 bg-[#FFFFFF] px-3 py-1 text-xs font-medium text-gray-700">
                   {STATUS_LABEL[reservation.status] || reservation.status}
                 </span>
               </div>
@@ -235,7 +235,7 @@ export default function ReservaDetallePage() {
                   </button>
                   <button
                     onClick={handleCancel}
-                    className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#F4FCFF]"
+                    className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#FFFFFF]"
                   >
                     Cancelar reserva
                   </button>
@@ -243,7 +243,7 @@ export default function ReservaDetallePage() {
               )}
               <Link
                 href="/mis-reservas"
-                className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#F4FCFF]"
+                className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#FFFFFF]"
               >
                 Volver
               </Link>

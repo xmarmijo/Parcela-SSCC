@@ -67,7 +67,7 @@ export function AdminNav() {
                     className={`block px-4 py-2.5 text-sm transition-colors ${
                       pathname === item.href
                         ? "bg-[#2C5F8A]/5 text-[#2C5F8A] font-semibold border-l-2 border-[#5BA3E0]"
-                        : "text-gray-700 hover:bg-[#F4FCFF]"
+                        : "text-gray-700 hover:bg-[#FFFFFF]"
                     }`}
                   >
                     {item.label}
