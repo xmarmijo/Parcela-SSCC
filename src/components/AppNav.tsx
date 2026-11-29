@@ -8,7 +8,7 @@ export function AppNav() {
   const isAdmin = (session?.user as any)?.role === "ADMIN";
 
   return (
-    <nav className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#2C5F8A] px-5 py-3 shadow-lg">
+    <nav className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-3 shadow-md border border-gray-200">
       <Link href="/" className="flex items-center gap-2">
         <img src="/logo-sscc-full.png" alt="SSCC" className="h-10 object-contain" />
       </Link>
@@ -16,33 +16,33 @@ export function AppNav() {
         {isAdmin && (
           <Link
             href="/admin"
-            className="rounded-lg px-3 py-1.5 font-medium text-[#5BA3E0] transition-colors hover:bg-white/10 hover:text-white"
+            className="rounded-full px-3 py-1.5 font-medium text-[#2C5F8A] transition-colors hover:bg-[#2C5F8A]/10"
           >
             Admin
           </Link>
         )}
         <Link
           href="/reservar"
-          className="rounded-lg px-3 py-1.5 font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded-full px-3 py-1.5 font-medium text-gray-700 transition-colors hover:bg-[#2C5F8A]/10 hover:text-[#2C5F8A]"
         >
           Reservar
         </Link>
         <Link
           href="/mis-reservas"
-          className="rounded-lg px-3 py-1.5 font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded-full px-3 py-1.5 font-medium text-gray-700 transition-colors hover:bg-[#2C5F8A]/10 hover:text-[#2C5F8A]"
         >
           Mis reservas
         </Link>
         <Link
           href="/familia"
-          className="rounded-lg px-3 py-1.5 font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded-full px-3 py-1.5 font-medium text-gray-700 transition-colors hover:bg-[#2C5F8A]/10 hover:text-[#2C5F8A]"
         >
           Mi familia
         </Link>
         <button
           type="button"
           onClick={() => signOut({ callbackUrl: "/" })}
-          className="rounded-lg border border-white/20 px-3 py-1.5 font-medium text-white/70 transition-colors hover:border-red-300/50 hover:bg-red-500/20 hover:text-red-200"
+          className="rounded-full border border-gray-300 px-3 py-1.5 font-medium text-gray-600 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600"
         >
           Cerrar sesión
         </button>
