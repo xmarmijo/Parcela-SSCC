@@ -6,10 +6,7 @@ export default function Home() {
       {/* Navbar */}
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
         <div className="flex items-center gap-2">
-          <img src="/logo-sscc.png" alt="SSCC" className="h-9 w-9 rounded-xl object-contain" />
-          <span className="text-lg font-bold tracking-tight text-[#1A3A5C]">
-            Parcela <span className="text-[#5BA3E0]">SSCC</span>
-          </span>
+          <img src="/logo-sscc-full.png" alt="SSCC" className="h-10 object-contain" />
         </div>
         <nav className="flex items-center gap-2 sm:gap-3">
           <Link

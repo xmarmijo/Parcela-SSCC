@@ -9,9 +9,8 @@ export function AppNav() {
 
   return (
     <nav className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#2C5F8A] px-5 py-3 shadow-lg">
-      <Link href="/" className="flex items-center gap-2 text-base font-bold tracking-tight text-white">
-        <img src="/logo-sscc.png" alt="SSCC" className="h-8 w-8 rounded-lg object-contain bg-white/10" />
-        Parcela <span className="text-[#5BA3E0]">SSCC</span>
+      <Link href="/" className="flex items-center gap-2">
+        <img src="/logo-sscc-full.png" alt="SSCC" className="h-8 object-contain" />
       </Link>
       <div className="flex flex-wrap items-center gap-1 text-sm">
         {isAdmin && (
