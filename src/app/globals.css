@@ -23,13 +23,13 @@ body::after {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 70vw;
-  height: 70vw;
-  max-width: 800px;
-  max-height: 800px;
+  width: 80vw;
+  height: 80vw;
+  max-width: 900px;
+  max-height: 900px;
   background: url("/logo-sscc.png") no-repeat center center;
   background-size: contain;
-  opacity: 0.04;
+  opacity: 0.12;
   pointer-events: none;
   z-index: 0;
 }
