@@ -81,7 +81,7 @@ export default function AdminConfiguracionPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 px-4 py-8">
+      <div className="min-h-screen bg-[#f4f5f7] px-4 py-8">
         <div className="mx-auto max-w-3xl">
           <AppNav />
           <AdminNav />
@@ -92,7 +92,7 @@ export default function AdminConfiguracionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
         <AdminNav />
@@ -103,7 +103,7 @@ export default function AdminConfiguracionPage() {
 
         <form onSubmit={handleSave} className="mt-6 space-y-6">
           {/* Correo */}
-          <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900 mb-1">Correo electrónico (Gmail)</h2>
             <p className="text-xs text-gray-500 mb-4">
               Se usa para enviar confirmaciones, recordatorios y multas.
@@ -148,7 +148,7 @@ export default function AdminConfiguracionPage() {
           </section>
 
           {/* Datos bancarios */}
-          <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900 mb-1">Datos bancarios</h2>
             <p className="text-xs text-gray-500 mb-4">
               Se muestran a los socios cuando pagan una multa por transferencia.
@@ -163,7 +163,7 @@ export default function AdminConfiguracionPage() {
           </section>
 
           {/* Motivos de multa */}
-          <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900 mb-1">Motivos de multa (sugeridos)</h2>
             <p className="text-xs text-gray-500 mb-4">
               Un motivo por línea, formato: <code>Motivo: Monto</code> (ej. "Daño a quincho: 15000").
@@ -179,7 +179,7 @@ export default function AdminConfiguracionPage() {
           </section>
 
           {msg && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-[#1e3a5f]">
               {msg}
             </div>
           )}
@@ -187,13 +187,13 @@ export default function AdminConfiguracionPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="rounded-lg bg-[#1e3a5f] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar configuración"}
           </button>
         </form>
 
-        <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
           <strong>Cómo obtener la App Password de Gmail:</strong>
           <ol className="mt-2 list-decimal pl-5 space-y-1">
             <li>Ve a <a href="https://myaccount.google.com/security" target="_blank" className="underline">Seguridad de Google</a> y activa la verificación en 2 pasos.</li>

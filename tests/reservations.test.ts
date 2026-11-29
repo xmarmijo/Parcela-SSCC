@@ -12,11 +12,6 @@ import { GET as getAddOnSpaces } from "../src/app/api/addon-spaces/route";
 
 describe("Reservations and AddOnSpace API endpoints", () => {
   beforeEach(() => {
-    (prisma.blockedDate as any).findUnique = async () => null;
-    (prisma.fine as any).count = async () => 0;
-    (prisma.user as any).findUnique = async () => ({ id: "user-socio", isSocio: true, inscriptionPaid: true });
-  });
-  beforeEach(() => {
     delete (globalThis as any).__mockSession;
     // Default mock transaction to execute callback with prisma
     (prisma as any).$transaction = async (fn: any) => {
@@ -46,8 +41,6 @@ describe("Reservations and AddOnSpace API endpoints", () => {
       ];
 
       (prisma.addOnSpace as any).findMany = async () => mockSpaces;
-      (prisma.family as any).findUnique = async () => null;
-      (prisma.familyMember as any).findFirst = async () => null;
 
       const res = await getAddOnSpaces();
       assert.strictEqual(res.status, 200);

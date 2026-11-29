@@ -38,8 +38,7 @@ export type QrValidationResult =
   | { status: "VALID"; qrRecord: any; usedAt: Date };
 
 export async function validateQrToken(
-  token: string,
-  checkedInBy?: string | null
+  token: string
 ): Promise<QrValidationResult> {
   if (!token || typeof token !== "string") {
     return { status: "INVALID", qrRecord: null, usedAt: null };
@@ -53,7 +52,6 @@ export async function validateQrToken(
           family: {
             include: {
               owner: true,
-              members: true,
             },
           },
           addOns: {
@@ -89,7 +87,6 @@ export async function validateQrToken(
           family: {
             include: {
               owner: true,
-              members: true,
             },
           },
           addOns: {
@@ -102,18 +99,6 @@ export async function validateQrToken(
       },
     },
   });
-
-  // Registrar visita (quién validó)
-  try {
-    await prisma.visit.create({
-      data: {
-        reservationId: qrRecord.reservationId,
-        checkedInBy: checkedInBy || "anonimo",
-      },
-    });
-  } catch (e) {
-    console.error("Error registrando visita:", e);
-  }
 
   return {
     status: "VALID",

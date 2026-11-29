@@ -57,12 +57,12 @@ export default function PerfilPage() {
   if (loading) return <div className="min-h-screen flex items-center justify-center">Cargando...</div>;
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">Mi perfil</h1>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 mb-3">Datos de la cuenta</h2>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between"><span className="text-gray-500">Correo</span><span className="font-medium">{user?.email}</span></div>
@@ -71,7 +71,7 @@ export default function PerfilPage() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 mb-3">Cambiar contraseña</h2>
           <form onSubmit={handleChangePassword} className="space-y-4">
             <div>
@@ -82,7 +82,7 @@ export default function PerfilPage() {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-900 bg-white pr-10"
+                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white pr-10"
                 />
                 <button type="button" onClick={() => setShowCurrent(!showCurrent)} className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700">
                   {showCurrent ? "🙈" : "👁️"}
@@ -97,7 +97,7 @@ export default function PerfilPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-900 bg-white pr-10"
+                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white pr-10"
                   placeholder="Mínimo 6 caracteres"
                 />
                 <button type="button" onClick={() => setShowNew(!showNew)} className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700">
@@ -112,7 +112,7 @@ export default function PerfilPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-900 bg-white"
+                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white"
               />
             </div>
 
@@ -122,7 +122,7 @@ export default function PerfilPage() {
               </div>
             )}
             {msg && (
-              <div className="p-3 rounded-lg bg-green-50 text-green-700 text-sm border border-green-200">
+              <div className="p-3 rounded-lg bg-[#10b981]/5 text-[#059669] text-sm border border-green-200">
                 {msg}
               </div>
             )}
@@ -130,7 +130,7 @@ export default function PerfilPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
             >
               {saving ? "Guardando..." : "Cambiar contraseña"}
             </button>
@@ -138,7 +138,7 @@ export default function PerfilPage() {
         </div>
 
         <div className="mt-4">
-          <Link href="/mis-reservas" className="text-sm text-emerald-600 hover:underline">← Volver</Link>
+          <Link href="/mis-reservas" className="text-sm text-[#1e3a5f] hover:underline">← Volver</Link>
         </div>
       </div>
     </div>

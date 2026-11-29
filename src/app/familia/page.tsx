@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppNav } from "@/components/AppNav";
-import { normalizeRut } from "@/lib/rut";
 
 interface Member {
   id: string;
@@ -33,20 +32,11 @@ export default function FamiliaPage() {
   const [creating, setCreating] = useState(false);
 
   const [memberName, setMemberName] = useState("");
-  const [memberRut, setMemberRut] = useState("");
   const [relation, setRelation] = useState("hijo/a");
   const [memberEmail, setMemberEmail] = useState("");
   const [memberPassword, setMemberPassword] = useState("");
   const [memberMsg, setMemberMsg] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-
-  const [fines, setFines] = useState<any[]>([]);
-  const loadFines = () => {
-    fetch("/api/fines")
-      .then((r) => r.json())
-      .then((d) => setFines(Array.isArray(d) ? d : []))
-      .catch(() => setFines([]));
-  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -76,7 +66,6 @@ export default function FamiliaPage() {
         // ignore
       }
       load();
-      loadFines();
     })();
   }, [load]);
 
@@ -127,7 +116,6 @@ export default function FamiliaPage() {
         body: JSON.stringify({
           fullName: memberName.trim(),
           relation,
-          rut: memberRut.trim() || undefined,
           email: memberEmail.trim() || undefined,
           password: memberPassword.trim() || undefined,
         }),
@@ -138,7 +126,6 @@ export default function FamiliaPage() {
         return;
       }
       setMemberName("");
-      setMemberRut("");
       setMemberEmail("");
       setMemberPassword("");
       setMemberMsg("Integrante agregado correctamente.");
@@ -151,7 +138,7 @@ export default function FamiliaPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
 
@@ -172,7 +159,7 @@ export default function FamiliaPage() {
         {loading ? (
           <p className="mt-8 text-sm text-gray-500">Cargando...</p>
         ) : !family ? (
-          <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900">
               Crear mi familia
             </h2>
@@ -185,12 +172,12 @@ export default function FamiliaPage() {
                 value={familyName}
                 onChange={(e) => setFamilyName(e.target.value)}
                 placeholder="Nombre de la familia"
-                className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
               />
               <button
                 type="submit"
                 disabled={creating}
-                className="rounded-lg bg-emerald-600 px-5 py-2 font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+                className="rounded-lg bg-[#1e3a5f] px-5 py-2 font-medium text-white transition-colors hover:bg-[#2a5080] disabled:opacity-50"
               >
                 {creating ? "Creando..." : "Crear familia"}
               </button>
@@ -198,59 +185,7 @@ export default function FamiliaPage() {
           </div>
         ) : (
           <>
-            {fines.filter((f: any) => !f.paidAt).length > 0 && (
-              <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-6 shadow-sm">
-                <h2 className="text-lg font-semibold text-red-800 mb-2">
-                  Multas pendientes
-                </h2>
-                <p className="text-sm text-red-700 mb-3">
-                  Tu familia tiene multas pendientes. Regularízalas con la administración antes de reservar.
-                </p>
-                <ul className="divide-y divide-red-100">
-                  {fines.filter((f: any) => !f.paidAt).map((f: any) => (
-                    <li key={f.id} className="py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                      <span className="text-red-800">{f.reason}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-red-900">${Number(f.amount).toLocaleString("es-CL")} CLP</span>
-                        <button
-                          onClick={async () => {
-                            let bankInfo = "la cuenta del club";
-                            try {
-                              const res = await fetch("/api/admin/settings");
-                              if (res.ok) {
-                                const s = await res.json();
-                                const parts = [];
-                                if (s.bankName) parts.push(`Banco: ${s.bankName}`);
-                                if (s.bankAccountType) parts.push(`Tipo: ${s.bankAccountType}`);
-                                if (s.bankAccountNumber) parts.push(`Cuenta: ${s.bankAccountNumber}`);
-                                if (s.bankRut) parts.push(`RUT: ${s.bankRut}`);
-                                if (s.bankEmail) parts.push(`Correo: ${s.bankEmail}`);
-                                if (parts.length) bankInfo = parts.join("\\n");
-                              }
-                            } catch {
-                              // ignore
-                            }
-                            alert(
-                              `Para pagar la multa de $${Number(f.amount).toLocaleString("es-CL")} CLP, realiza una transferencia con los siguientes datos:\\n\\n${bankInfo}\\n\\nEnvía el comprobante a la administración. El admin marcará la multa como pagada.`
-                            );
-                          }}
-                          className="rounded bg-red-600 px-2 py-1 text-xs font-medium text-white hover:bg-red-700"
-                        >
-                          Pagar
-                        </button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {fines.length > 0 && fines.filter((f: any) => !f.paidAt).length === 0 && (
-              <div className="mt-6 rounded-xl border border-green-200 bg-green-50 p-6 shadow-sm">
-                <p className="text-sm text-green-700 font-medium">✓ Todas las multas están pagadas.</p>
-              </div>
-            )}
-
-            <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <h2 className="text-lg font-semibold text-gray-900">
                 {family.name}
               </h2>
@@ -269,28 +204,41 @@ export default function FamiliaPage() {
                       key={m.id}
                       className="flex flex-wrap items-center justify-between gap-2 py-3"
                     >
-                      <div>
+                      <div className="space-y-0.5">
                         <p className="font-medium text-gray-900">{m.fullName}</p>
-                        <p className="text-xs text-gray-500">{m.relation}</p>
-                        {m.rut && <p className="text-xs text-gray-500">RUT: {m.rut}</p>}
-                        {m.course && <p className="text-xs text-gray-500">Curso: {m.course}</p>}
-                        {m.exAlumno && <p className="text-xs text-gray-500">Exalumno</p>}
+                        <p className="text-xs text-gray-500">
+                          {m.relation}
+                          {m.rut ? " · RUT " + m.rut : ""}
+                          {m.course ? " · " + m.course : ""}
+                          {m.exAlumno ? " · Exalumno" : ""}
+                        </p>
                         {(m.email || m.user?.email) && (
-                          <p className="text-xs text-emerald-700">{m.email || m.user?.email}</p>
+                          <p className="text-xs text-[#1e3a5f]">
+                            {m.email || m.user?.email}
+                          </p>
                         )}
                       </div>
-                      {m.user?.email && (
-                        <span className="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700">
-                          {m.user.email}
-                        </span>
-                      )}
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!confirm(`Eliminar a ${m.fullName}?`)) return;
+                          const res = await fetch(
+                            `/api/families/${family!.id}/members/${m.id}`,
+                            { method: "DELETE" }
+                          );
+                          if (res.ok) load();
+                        }}
+                        className="text-xs text-red-600 hover:text-red-800"
+                      >
+                        Eliminar
+                      </button>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
 
-            <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <h2 className="text-lg font-semibold text-gray-900">
                 Agregar integrante
               </h2>
@@ -300,7 +248,7 @@ export default function FamiliaPage() {
               </p>
 
               {memberMsg && (
-                <div className="mt-3 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+                <div className="mt-3 rounded-lg border border-green-200 bg-[#10b981]/5 p-3 text-sm text-[#059669]">
                   {memberMsg}
                 </div>
               )}
@@ -315,21 +263,8 @@ export default function FamiliaPage() {
                       type="text"
                       value={memberName}
                       onChange={(e) => setMemberName(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
                       placeholder="Ej: María Armijo"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-gray-700">
-                      RUT (obligatorio)
-                    </label>
-                    <input
-                      type="text"
-                      value={memberRut}
-                      onChange={(e) => setMemberRut(e.target.value)}
-                      required
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                      placeholder="Ej: 12.345.678-9"
                     />
                   </div>
                   <div>
@@ -339,7 +274,7 @@ export default function FamiliaPage() {
                     <select
                       value={relation}
                       onChange={(e) => setRelation(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
                     >
                       <option value="titular">Titular</option>
                       <option value="cónyuge">Cónyuge</option>
@@ -355,7 +290,7 @@ export default function FamiliaPage() {
                       type="email"
                       value={memberEmail}
                       onChange={(e) => setMemberEmail(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
                       placeholder="correo@ejemplo.cl"
                     />
                   </div>
@@ -367,7 +302,7 @@ export default function FamiliaPage() {
                       type="password"
                       value={memberPassword}
                       onChange={(e) => setMemberPassword(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 bg-white focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
                       placeholder="Mínimo 6 caracteres"
                     />
                   </div>
@@ -379,14 +314,14 @@ export default function FamiliaPage() {
                 <button
                   type="submit"
                   disabled={adding}
-                  className="rounded-lg bg-emerald-600 px-5 py-2 font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+                  className="rounded-lg bg-[#1e3a5f] px-5 py-2 font-medium text-white transition-colors hover:bg-[#2a5080] disabled:opacity-50"
                 >
                   {adding ? "Agregando..." : "Agregar integrante"}
                 </button>
               </form>
             </div>
 
-            <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-6">
+            <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
               <p className="text-sm text-emerald-800">
                 ¿Listo? Ya puedes{" "}
                 <a href="/reservar" className="font-semibold underline">

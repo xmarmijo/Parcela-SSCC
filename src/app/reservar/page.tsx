@@ -9,7 +9,6 @@ interface FamilyMemberItem {
   id: string;
   fullName: string;
   relation: string;
-  rut?: string | null;
 }
 
 interface FamilyInfo {
@@ -23,15 +22,11 @@ interface AddOnSpaceItem extends AddOnSpacePrice {
   name: string;
   pricePerUnit: number;
   capacityGuests: number | null;
-  dailyLimit?: number | null;
-  availableToday?: number | null;
-  familyAlreadyBooked?: boolean;
 }
 
 interface ExtraGuest {
   id: string;
   fullName: string;
-  rut: string;
   usesPool: boolean;
 }
 
@@ -44,12 +39,7 @@ export default function ReservarPage() {
   const [selectedSpaces, setSelectedSpaces] = useState<Record<string, boolean>>({});
   const [extraGuests, setExtraGuests] = useState<ExtraGuest[]>([]);
   const [newGuestName, setNewGuestName] = useState("");
-  const [newGuestRut, setNewGuestRut] = useState("");
   const [newGuestPool, setNewGuestPool] = useState(false);
-
-  const [recurring, setRecurring] = useState(false);
-  const [recurringDay, setRecurringDay] = useState(6); // 0=Dom..6=Sab
-  const [recurringWeeks, setRecurringWeeks] = useState(4);
 
   const [loadingSpaces, setLoadingSpaces] = useState(true);
   const [family, setFamily] = useState<FamilyInfo | null>(null);
@@ -67,13 +57,12 @@ export default function ReservarPage() {
     return `${yyyy}-${mm}-${dd}`;
   }, []);
 
-  // Fetch add-on spaces (con disponibilidad si hay fecha)
+  // Fetch add-on spaces
   useEffect(() => {
     async function loadSpaces() {
       try {
         setLoadingSpaces(true);
-        const url = date ? `/api/addon-spaces?date=${date}` : "/api/addon-spaces";
-        const res = await fetch(url);
+        const res = await fetch("/api/addon-spaces");
         if (res.ok) {
           const data = await res.json();
           setSpaces(data);
@@ -87,7 +76,7 @@ export default function ReservarPage() {
       }
     }
     loadSpaces();
-  }, [router, date]);
+  }, [router]);
 
   // Load family info (nucleus members)
   useEffect(() => {
@@ -147,12 +136,10 @@ export default function ReservarPage() {
       {
         id: Math.random().toString(36).substring(2, 9),
         fullName: newGuestName.trim(),
-        rut: newGuestRut.trim(),
         usesPool: newGuestPool,
       },
     ]);
     setNewGuestName("");
-    setNewGuestRut("");
     setNewGuestPool(false);
   };
 
@@ -167,10 +154,6 @@ export default function ReservarPage() {
   };
 
   const handleToggleSpace = (spaceId: string) => {
-    const space = spaces.find((s) => s.id === spaceId);
-    if (space?.dailyLimit != null) {
-      if (space.availableToday === 0 || space.familyAlreadyBooked) return;
-    }
     setSelectedSpaces((prev) => ({
       ...prev,
       [spaceId]: !prev[spaceId],
@@ -178,21 +161,6 @@ export default function ReservarPage() {
   };
 
   // Submit reservation
-  const generateRecurringDates = (): string[] => {
-    const dates: string[] = [];
-    const start = new Date(date + "T00:00:00.000Z");
-    for (let w = 0; w < recurringWeeks; w++) {
-      const d = new Date(start);
-      d.setUTCDate(d.getUTCDate() + w * 7);
-      // adjust to the selected weekday
-      const diff = (recurringDay - d.getUTCDay() + 7) % 7;
-      d.setUTCDate(d.getUTCDate() + diff);
-      const iso = d.toISOString().slice(0, 10);
-      if (!dates.includes(iso)) dates.push(iso);
-    }
-    return dates;
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
@@ -202,21 +170,12 @@ export default function ReservarPage() {
       return;
     }
 
-    if (newGuestName.trim()) {
-      setErrorMessage(
-        "Tienes un invitado sin agregar. Haz clic en 'Agregar' o borra el campo antes de reservar."
-      );
-      return;
-    }
-
     setSubmitting(true);
     try {
-      const dates = recurring ? generateRecurringDates() : [date];
-
       const payload = {
+        date,
         extraPersons: extraGuests.map((g) => ({
           fullName: g.fullName,
-          rut: g.rut,
           usesPool: g.usesPool,
         })),
         addOns: addOnsPayload.map((a) => ({
@@ -225,26 +184,26 @@ export default function ReservarPage() {
         })),
       };
 
-      const results: any[] = [];
-      for (const d of dates) {
-        const res = await fetch("/api/reservations", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, date: d }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          if (res.status === 409) {
-            setErrorMessage(`Ya tienes una reserva para el ${d}. Puedes verla o cancelarla en "Mis reservas".`);
-          } else {
-            setErrorMessage(data.error || "Ocurrió un error al procesar la reserva.");
-          }
-          return;
+      const res = await fetch("/api/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (res.status === 409) {
+          setErrorMessage(
+            "Ya existe una reserva activa para tu familia en esta fecha."
+          );
+        } else {
+          setErrorMessage(data.error || "Ocurrió un error al procesar la reserva.");
         }
-        results.push(data);
+        return;
       }
 
-      setSuccessReservation(results.length === 1 ? results[0] : { multiple: results.length, ids: results.map((r) => r.id) });
+      setSuccessReservation(data);
     } catch (err: any) {
       setErrorMessage(err.message || "Error de conexión al enviar la reserva.");
     } finally {
@@ -255,7 +214,7 @@ export default function ReservarPage() {
   const poolUsersCount = extraGuests.filter((g) => g.usesPool).length;
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <AppNav />
         {/* Header */}
@@ -271,8 +230,8 @@ export default function ReservarPage() {
 
         {/* Success view */}
         {successReservation ? (
-          <div className="bg-white rounded-xl shadow-md p-8 border border-green-200">
-            <div className="flex items-center space-x-3 text-green-700 mb-4">
+          <div className="bg-white rounded-2xl shadow-sm p-8 border border-green-200">
+            <div className="flex items-center space-x-3 text-[#059669] mb-4">
               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
@@ -285,7 +244,7 @@ export default function ReservarPage() {
               </span>
               .
             </p>
-            <div className="bg-gray-50 rounded-lg p-4 mb-6 space-y-2 border text-sm">
+            <div className="bg-[#f4f5f7] rounded-lg p-4 mb-6 space-y-2 border text-sm">
               <p>
                 <span className="font-semibold text-gray-700">ID Reserva:</span>{" "}
                 {successReservation.id}
@@ -333,7 +292,7 @@ export default function ReservarPage() {
                     </svg>
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm text-red-700 font-medium">{errorMessage}</p>\n                    {errorMessage.includes("multas") && (<a href="/familia" className="mt-1 inline-block text-sm text-red-700 underline">Ver mis multas en Mi familia</a>)}
+                    <p className="text-sm text-red-700 font-medium">{errorMessage}</p>
                   </div>
                 </div>
               </div>
@@ -343,14 +302,14 @@ export default function ReservarPage() {
               {/* Left Column: Form Controls */}
               <div className="lg:col-span-2 space-y-6">
                 {/* Núcleo familiar */}
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
                   <h2 className="text-base font-semibold text-gray-900 mb-2">
                     Tu núcleo familiar
                   </h2>
                   <p className="text-xs text-gray-500 mb-3">
                     Los integrantes de tu núcleo no pagan entrada. Para agregar o
                     editar integrantes ve a{" "}
-                    <a href="/familia" className="font-medium text-emerald-600 underline">
+                    <a href="/familia" className="font-medium text-[#1e3a5f] underline">
                       Mi familia
                     </a>
                     .
@@ -369,7 +328,7 @@ export default function ReservarPage() {
                   ) : family.members.length === 0 ? (
                     <p className="text-sm text-gray-600">
                       La familia &quot;{family.name}&quot; aún no tiene integrantes.{" "}
-                      <a href="/familia" className="font-medium text-emerald-600 underline">
+                      <a href="/familia" className="font-medium text-[#1e3a5f] underline">
                         Agrégalos aquí
                       </a>
                       .
@@ -382,7 +341,7 @@ export default function ReservarPage() {
                           className="rounded-full bg-emerald-50 px-3 py-1 text-sm text-emerald-800"
                         >
                           {m.fullName}{" "}
-                          <span className="text-emerald-600">· {m.relation}</span>
+                          <span className="text-[#1e3a5f]">· {m.relation}</span>
                         </li>
                       ))}
                     </ul>
@@ -390,7 +349,7 @@ export default function ReservarPage() {
                 </div>
 
                 {/* 1. Date Picker */}
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
                   <label htmlFor="reservation-date" className="block text-base font-semibold text-gray-900 mb-2">
                     1. Fecha de Visita
                   </label>
@@ -404,34 +363,12 @@ export default function ReservarPage() {
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                     required
-                    className="w-full sm:w-72 px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 text-gray-900"
+                    className="w-full sm:w-72 px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#1e3a5f] focus:border-[#1e3a5f] text-gray-900"
                   />
                 </div>
-                  <div className="mt-3">
-                    <label className="flex items-center gap-2 text-sm text-gray-700">
-                      <input type="checkbox" checked={recurring} onChange={(e) => setRecurring(e.target.checked)} className="h-4 w-4 text-green-600 rounded border-gray-300" />
-                      Reserva recurrente (varias semanas, mismo día de la semana)
-                    </label>
-                    {recurring && (
-                      <div className="mt-2 flex flex-wrap gap-3 text-sm">
-                        <div>
-                          <label className="block text-xs text-gray-500 mb-1">Día de la semana</label>
-                          <select value={recurringDay} onChange={(e) => setRecurringDay(Number(e.target.value))} className="rounded border border-gray-300 px-2 py-1 bg-white text-gray-900">
-                            {["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"].map((d,i) => (<option key={i} value={i}>{d}</option>))}
-                          </select>
-                        </div>
-                        <div>
-                          <label className="block text-xs text-gray-500 mb-1">Semanas</label>
-                          <select value={recurringWeeks} onChange={(e) => setRecurringWeeks(Number(e.target.value))} className="rounded border border-gray-300 px-2 py-1 bg-white text-gray-900">
-                            {[2,3,4,6,8].map((w) => (<option key={w} value={w}>{w}</option>))}
-                          </select>
-                        </div>
-                      </div>
-                    )}
-                  </div>
 
                 {/* 2. Rentable Spaces */}
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
                   <h2 className="text-base font-semibold text-gray-900 mb-2">
                     2. Espacios Arrendables Opcionales
                   </h2>
@@ -452,7 +389,7 @@ export default function ReservarPage() {
                             key={space.id}
                             className={`flex items-center justify-between p-4 rounded-lg border cursor-pointer transition ${
                               isChecked
-                                ? "border-green-600 bg-green-50/50 ring-1 ring-green-600"
+                                ? "border-green-600 bg-[#10b981]/5/50 ring-1 ring-green-600"
                                 : "border-gray-200 hover:border-gray-300 bg-white"
                             }`}
                           >
@@ -461,7 +398,7 @@ export default function ReservarPage() {
                                 type="checkbox"
                                 checked={isChecked}
                                 onChange={() => handleToggleSpace(space.id)}
-                                className="h-5 w-5 text-green-600 rounded border-gray-300 focus:ring-green-500"
+                                className="h-5 w-5 text-green-600 rounded border-gray-300 focus:ring-[#1e3a5f]"
                               />
                               <div>
                                 <span className="text-sm font-semibold text-gray-900 capitalize">
@@ -472,11 +409,6 @@ export default function ReservarPage() {
                                     Capacidad: hasta {space.capacityGuests} invitados
                                   </span>
                                 )}
-                                 {space.dailyLimit != null && (
-                                   <span className={`block text-xs ${space.availableToday === 0 || space.familyAlreadyBooked ? "text-red-600" : "text-emerald-600"}`}>
-                                     {space.familyAlreadyBooked ? "Ya reservaste uno hoy" : `Disponibles: ${space.availableToday} de ${space.dailyLimit}`}
-                                   </span>
-                                 )}
                               </div>
                             </div>
                             <span className="text-sm font-bold text-gray-900">
@@ -490,7 +422,7 @@ export default function ReservarPage() {
                 </div>
 
                 {/* 3. Extra Guests */}
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
                   <div className="flex items-center justify-between mb-2">
                     <h2 className="text-base font-semibold text-gray-900">
                       3. Invitados Extra (Fuera del Núcleo)
@@ -505,28 +437,21 @@ export default function ReservarPage() {
                   </p>
 
                   {/* Add guest input */}
-                  <div className="bg-gray-50 p-3.5 rounded-lg border border-gray-200 mb-4">
+                  <div className="bg-[#f4f5f7] p-3.5 rounded-lg border border-gray-200 mb-4">
                     <div className="flex flex-col sm:flex-row gap-3">
                       <input
                         type="text"
                         placeholder="Nombre completo del invitado"
                         value={newGuestName}
                         onChange={(e) => setNewGuestName(e.target.value)}
-                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 focus:ring-green-500 focus:border-green-500"
-                      />
-                      <input
-                        type="text"
-                        placeholder="RUT (opcional)"
-                        value={newGuestRut}
-                        onChange={(e) => setNewGuestRut(e.target.value)}
-                        className="sm:w-40 px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 focus:ring-green-500 focus:border-green-500"
+                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 focus:ring-[#1e3a5f] focus:border-[#1e3a5f]"
                       />
                       <label className="flex items-center space-x-2 text-sm text-gray-700 select-none py-1">
                         <input
                           type="checkbox"
                           checked={newGuestPool}
                           onChange={(e) => setNewGuestPool(e.target.checked)}
-                          className="h-4 w-4 text-green-600 rounded border-gray-300 focus:ring-green-500"
+                          className="h-4 w-4 text-green-600 rounded border-gray-300 focus:ring-[#1e3a5f]"
                         />
                         <span>Usa piscina</span>
                       </label>
@@ -534,7 +459,7 @@ export default function ReservarPage() {
                         type="button"
                         onClick={handleAddGuest}
                         disabled={!newGuestName.trim()}
-                        className="px-4 py-2 bg-emerald-600 text-white rounded-md text-sm font-medium hover:bg-emerald-700 transition disabled:opacity-40"
+                        className="px-4 py-2 bg-gray-900 text-white rounded-md text-sm font-medium hover:bg-black transition disabled:opacity-40"
                       >
                         Agregar
                       </button>
@@ -543,7 +468,7 @@ export default function ReservarPage() {
 
                   {/* Guest list */}
                   {extraGuests.length === 0 ? (
-                    <p className="text-xs text-gray-400 text-center py-2">
+                    <p className="text-xs text-gray-400 italic text-center py-2">
                       No has agregado invitados extra.
                     </p>
                   ) : (
@@ -588,7 +513,7 @@ export default function ReservarPage() {
 
               {/* Right Column: Pricing Summary */}
               <div className="lg:col-span-1">
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 sticky top-6">
+                <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 sticky top-6">
                   <h3 className="text-lg font-bold text-gray-900 pb-4 border-b border-gray-100">
                     Resumen de Reserva
                   </h3>
@@ -631,7 +556,7 @@ export default function ReservarPage() {
 
                   <div className="pt-4 pb-6 flex justify-between items-baseline">
                     <span className="text-base font-bold text-gray-900">Total a Pagar</span>
-                    <span className="text-2xl font-extrabold text-green-700">
+                    <span className="text-2xl font-extrabold text-[#059669]">
                       ${totalAmount.toLocaleString("es-CL")} CLP
                     </span>
                   </div>

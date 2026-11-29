@@ -39,7 +39,7 @@ export default function AdminDashboardPage() {
   const maxDay = Math.max(...(data.dayStats ?? []).map((d: any) => d.count), 1);
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
@@ -61,7 +61,7 @@ export default function AdminDashboardPage() {
         {/* Charts */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Pie chart: reservations by status */}
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">Reservas por estado</h2>
             <div className="flex items-center gap-6">
               <div
@@ -85,7 +85,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Bar chart: most used days */}
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">Días más usados (este mes)</h2>
             <div className="space-y-2">
               {[...(data.dayStats ?? [])].sort((a: any, b: any) => b.count - a.count).map((d: any) => {
@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Top families */}
-        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Familias más activas</h2>
           <div className="flex flex-wrap gap-6 items-center">
             <div className="space-y-2 text-sm flex-1">
@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent reservations */}
-        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4 gap-2">
             <h2 className="text-lg font-semibold text-gray-900">Últimas reservas</h2>
             <input
@@ -156,13 +156,13 @@ export default function AdminDashboardPage() {
                   <td className="py-2">{r.family?.name ?? "-"}</td>
                   <td className="py-2">{new Date(r.date).toLocaleDateString("es-CL", { timeZone: "UTC" })}</td>
                   <td className="py-2">
-                    <a href={`/admin/reservas?status=${r.status}`} className="text-emerald-600 hover:underline">
+                    <a href={`/admin/reservas?status=${r.status}`} className="text-[#1e3a5f] hover:underline">
                       {r.status}
                     </a>
                   </td>
                   <td className="py-2">${Number(r.totalAmount).toLocaleString("es-CL")}</td>
                   <td className="py-2">
-                    <a href={`/reservas/${r.id}`} className="text-emerald-600 hover:underline text-xs">
+                    <a href={`/reservas/${r.id}`} className="text-[#1e3a5f] hover:underline text-xs">
                       Ver
                     </a>
                   </td>
@@ -178,7 +178,7 @@ export default function AdminDashboardPage() {
 
 function StatCard({ title, value, href, placeholder }: { title: string; value: any; href: string; placeholder?: string }) {
   return (
-    <Link href={href} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md transition">
+    <Link href={href} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-sm transition">
       <p className="text-xs text-gray-500">{title}</p>
       <p className="mt-1 text-2xl font-bold text-gray-900">{value ?? placeholder ?? "-"}</p>
     </Link>

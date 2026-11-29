@@ -6,7 +6,6 @@ import { calculateTotal } from "@/lib/pricing";
 
 const extraPersonSchema = z.object({
   fullName: z.string().trim().min(1, "El nombre del invitado es obligatorio"),
-  rut: z.string().trim().optional().nullable(),
   usesPool: z.boolean().optional().default(false),
 });
 
@@ -22,7 +21,7 @@ const addOnSchema = z.object({
 
 const createReservationSchema = z.object({
   familyId: z.string().trim().optional(),
-  date: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha debe tener el formato YYYY-MM-DD").optional(),
+  date: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha debe tener el formato YYYY-MM-DD"),
   extraPersons: z.array(extraPersonSchema).optional().default([]),
   addOns: z.array(addOnSchema).optional().default([]),
 });
@@ -90,8 +89,7 @@ export async function POST(req: Request) {
     const { familyId, date: rawDate, extraPersons, addOns } = parseResult.data;
 
     // Validate date
-    // Validate date
-    const bookingDate = parseBookingDate(rawDate!);
+    const bookingDate = parseBookingDate(rawDate);
     if (!bookingDate) {
       return NextResponse.json(
         { error: "Formato de fecha inválido" },
@@ -109,31 +107,6 @@ export async function POST(req: Request) {
         { error: "La fecha de reserva debe ser futura" },
         { status: 400 }
       );
-    }
-
-    // Check if date is blocked
-    const blocked = await prisma.blockedDate.findUnique({ where: { date: bookingDate } });
-    if (blocked) {
-      return NextResponse.json(
-        { error: `La parcela está cerrada ese día${blocked.reason ? ` (${blocked.reason})` : ""}.` },
-        { status: 400 }
-      );
-    }
-
-    // Check recurring weekday blocks
-    try {
-      const weekdaySetting = await prisma.appSetting.findUnique({ where: { key: "blocked_weekdays" } });
-      if (weekdaySetting?.value) {
-        const blockedWeekdays = weekdaySetting.value.split(",").map((x) => Number(x)).filter((n) => !isNaN(n));
-        if (blockedWeekdays.includes(bookingDate.getUTCDay())) {
-          return NextResponse.json(
-            { error: "La parcela está cerrada ese día (mantenimiento semanal)." },
-            { status: 400 }
-          );
-        }
-      }
-    } catch {
-      // ignore if appSetting not available (e.g. test env)
     }
 
     // Determine target family
@@ -189,26 +162,6 @@ export async function POST(req: Request) {
       }
     }
 
-    // Bloquear si la familia tiene multas pendientes de pago
-    const unpaidFines = await prisma.fine.count({
-      where: { familyId: targetFamilyId, paidAt: null },
-    });
-    if (unpaidFines > 0) {
-      return NextResponse.json(
-        { error: "Tu familia tiene multas pendientes de pago. Regularízalas antes de reservar." },
-        { status: 400 }
-      );
-    }
-
-    // Bloquear si el usuario no es socio y no ha pagado inscripción
-    const currentUser = await prisma.user.findUnique({ where: { id: session.user.id } });
-    if (currentUser && !currentUser.isSocio && !currentUser.inscriptionPaid) {
-      return NextResponse.json(
-        { error: "Debes pagar la inscripción antes de reservar. Contacta a la administración." },
-        { status: 403 }
-      );
-    }
-
     // Check for existing active reservation for family+date (409)
     const existingReservation = await prisma.reservation.findFirst({
       where: {
@@ -246,24 +199,10 @@ export async function POST(req: Request) {
       }
     }
 
-    // Determinar si cada invitado extra es socio (no paga entrada)
-    const extraPersonsWithFlag = await Promise.all(
-      extraPersons.map(async (p) => {
-        let isSocio = false;
-        if (p.rut && p.rut.trim() !== "") {
-          const member = await prisma.familyMember.findFirst({
-            where: { rut: p.rut.trim() },
-          });
-          if (member) isSocio = true;
-        }
-        return { ...p, isSocio };
-      })
-    );
-
-    // Calculate total purely on server (socios no se cobran)
+    // Calculate total purely on server
     const totalAmount = calculateTotal(
       {
-        extraPersons: extraPersonsWithFlag,
+        extraPersons,
         addOns,
       },
       {
@@ -277,15 +216,13 @@ export async function POST(req: Request) {
         data: {
           familyId: targetFamilyId!,
           date: bookingDate,
-          status: totalAmount === 0 ? "CONFIRMADA" : "PENDIENTE_PAGO",
+          status: "PENDIENTE_PAGO",
           totalAmount,
           extraPersons:
             extraPersons.length > 0
               ? {
-                  create: extraPersonsWithFlag.map((p) => ({
+                  create: extraPersons.map((p) => ({
                     fullName: p.fullName,
-                    rut: p.rut ? p.rut.trim() : null,
-                    isSocio: Boolean(p.isSocio),
                     usesPool: Boolean(p.usesPool),
                   })),
                 }
@@ -315,24 +252,15 @@ export async function POST(req: Request) {
               addOnSpace: true,
             },
           },
-          qrTokens: true,
         },
       });
     };
 
     let reservation;
     try {
-      reservation = await prisma.$transaction(async (tx) => {
-        const r = await createData(tx);
-        // Si es gratis, generar QR automáticamente
-        if (totalAmount === 0) {
-          const existingQr = await tx.qrToken.findFirst({ where: { reservationId: r.id } });
-          if (!existingQr) {
-            await tx.qrToken.create({ data: { token: crypto.randomUUID(), reservationId: r.id } });
-          }
-        }
-        return r;
-      });
+      reservation = await prisma.$transaction(
+        async (tx) => createData(tx)
+      );
     } catch (err: any) {
       if (err?.code === "P2002") {
         return NextResponse.json(
@@ -344,16 +272,6 @@ export async function POST(req: Request) {
         );
       }
       throw err;
-    }
-
-    // Enviar correo de confirmación si es gratis (no hay webhook de pago)
-    if (totalAmount === 0) {
-      try {
-        const { sendConfirmationEmail } = await import("@/lib/email");
-        sendConfirmationEmail(reservation.id).catch((e) => console.error("Error email:", e));
-      } catch (e) {
-        console.error("Error importando email:", e);
-      }
     }
 
     return NextResponse.json(reservation, { status: 201 });

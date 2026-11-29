@@ -37,11 +37,11 @@ export default function AdminFamiliaDetallePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <AppNav />
         <AdminNav />
-        <Link href="/admin/familias" className="text-sm text-emerald-600 hover:underline">
+        <Link href="/admin/familias" className="text-sm text-[#1e3a5f] hover:underline">
           ← Volver
         </Link>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900">{family.name}</h1>
@@ -63,7 +63,7 @@ export default function AdminFamiliaDetallePage() {
           </div>
         )}
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 mb-3">Integrantes</h2>
           <ul className="divide-y divide-gray-100">
             {family.members?.map((m: any) => (
@@ -76,7 +76,7 @@ export default function AdminFamiliaDetallePage() {
                   {m.exAlumno ? " · Exalumno" : ""}
                 </span>
                 {m.user?.email ? (
-                  <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
+                  <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-[#1e3a5f]">
                     {m.user.email}
                   </span>
                 ) : (
@@ -89,7 +89,7 @@ export default function AdminFamiliaDetallePage() {
           </ul>
         </div>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 mb-3">Reservas</h2>
           <table className="w-full text-sm">
             <thead>
@@ -111,7 +111,7 @@ export default function AdminFamiliaDetallePage() {
           </table>
         </div>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 mb-3">Multas</h2>
           <ul className="divide-y divide-gray-100">
             {family.fines?.map((f: any) => (

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AppNav } from "@/components/AppNav";
-import { AdminNav } from "@/components/AdminNav";
 
 export default function ImportarFamiliasPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -40,10 +39,9 @@ export default function ImportarFamiliasPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
-        <AdminNav />
         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
           Importar núcleos familiares
         </h1>
@@ -51,7 +49,7 @@ export default function ImportarFamiliasPage() {
           Carga el Excel del colegio para crear/actualizar los núcleos familiares.
         </p>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
           <button
             onClick={handleDownload}
             className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-200"
@@ -74,7 +72,7 @@ export default function ImportarFamiliasPage() {
           <button
             onClick={handleImport}
             disabled={!file || loading}
-            className="rounded-lg bg-emerald-600 px-5 py-2 font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="rounded-lg bg-[#1e3a5f] px-5 py-2 font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
           >
             {loading ? "Importando..." : "Importar"}
           </button>

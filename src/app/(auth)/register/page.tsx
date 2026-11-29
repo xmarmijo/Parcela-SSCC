@@ -9,7 +9,6 @@ import { z } from "zod";
 const registerSchema = z
   .object({
     email: z.string().email("Ingresa un correo electrónico válido"),
-    rut: z.string().min(1, "El RUT es obligatorio"),
     password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres"),
     confirmPassword: z.string().min(1, "Confirma tu contraseña"),
   })
@@ -22,14 +21,10 @@ export default function RegisterPage() {
   const router = useRouter();
 
   const [email, setEmail] = useState("");
-  const [rut, setRut] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState<{
     email?: string;
-    rut?: string;
     password?: string;
     confirmPassword?: string;
   }>({});
@@ -42,7 +37,6 @@ export default function RegisterPage() {
 
     const validation = registerSchema.safeParse({
       email,
-      rut,
       password,
       confirmPassword,
     });
@@ -50,13 +44,11 @@ export default function RegisterPage() {
     if (!validation.success) {
       const fieldErrors: {
         email?: string;
-        rut?: string;
         password?: string;
         confirmPassword?: string;
       } = {};
       for (const issue of validation.error.issues) {
         if (issue.path[0] === "email") fieldErrors.email = issue.message;
-        if (issue.path[0] === "rut") fieldErrors.rut = issue.message;
         if (issue.path[0] === "password") fieldErrors.password = issue.message;
         if (issue.path[0] === "confirmPassword")
           fieldErrors.confirmPassword = issue.message;
@@ -74,7 +66,6 @@ export default function RegisterPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email.trim().toLowerCase(),
-          rut: rut.trim(),
           password,
         }),
       });
@@ -87,11 +78,19 @@ export default function RegisterPage() {
         return;
       }
 
-      await signIn("credentials", {
+      // Automatically sign in after successful registration
+      const signInRes = await signIn("credentials", {
         email: email.trim().toLowerCase(),
         password,
-        callbackUrl: "/reservar",
+        redirect: false,
       });
+
+      if (signInRes?.ok) {
+        router.push("/reservar");
+        router.refresh();
+      } else {
+        router.push("/login?registered=true");
+      }
     } catch {
       setServerError("Error de conexión. Inténtalo nuevamente.");
       setLoading(false);
@@ -99,19 +98,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50">
-      <div className="w-full max-w-md p-6 bg-white rounded-xl shadow-md border border-gray-100">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#f4f5f7] dark:bg-gray-950">
+      <div className="w-full max-w-md p-6 bg-white rounded-2xl shadow-sm border border-gray-100 dark:bg-gray-900 dark:border-gray-800">
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
             Crear Cuenta de Socio
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 mt-1 dark:text-gray-400">
             Regístrate para reservar en la Parcela SSCC con tu núcleo familiar
           </p>
         </div>
 
         {serverError && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200">
+          <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200 dark:bg-red-950 dark:text-red-300 dark:border-red-800">
             {serverError}
           </div>
         )}
@@ -120,7 +119,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="email"
-              className="label"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
             >
               Correo electrónico
             </label>
@@ -130,7 +129,7 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="input"
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
               placeholder="socio@ejemplo.cl"
             />
             {errors.email && (
@@ -140,51 +139,20 @@ export default function RegisterPage() {
 
           <div>
             <label
-              htmlFor="rut"
-              className="label"
-            >
-              RUT
-            </label>
-            <input
-              id="rut"
-              type="text"
-              value={rut}
-              onChange={(e) => setRut(e.target.value)}
-              required
-              className="input"
-              placeholder="12.345.678-9"
-            />
-            {errors.rut && (
-              <p className="text-xs text-red-500 mt-1">{errors.rut}</p>
-            )}
-          </div>
-
-          <div>
-            <label
               htmlFor="password"
-              className="label"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
             >
               Contraseña
             </label>
-            <div className="relative">
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="input pr-10"
-                placeholder="Mínimo 6 caracteres"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700"
-                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-              >
-                {showPassword ? "🙈" : "👁️"}
-              </button>
-            </div>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+              placeholder="Mínimo 6 caracteres"
+            />
             {errors.password && (
               <p className="text-xs text-red-500 mt-1">{errors.password}</p>
             )}
@@ -193,29 +161,19 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="label"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
             >
               Confirmar contraseña
             </label>
-            <div className="relative">
-              <input
-                id="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-                className="input pr-10"
-                placeholder="Repite tu contraseña"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700"
-                aria-label={showConfirmPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-              >
-                {showConfirmPassword ? "🙈" : "👁️"}
-              </button>
-            </div>
+            <input
+              id="confirmPassword"
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+              placeholder="Repite tu contraseña"
+            />
             {errors.confirmPassword && (
               <p className="text-xs text-red-500 mt-1">
                 {errors.confirmPassword}
@@ -226,17 +184,17 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary w-full"
+            className="w-full py-2.5 px-4 bg-[#1e3a5f] hover:bg-[#2a5080] disabled:opacity-50 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] focus:ring-offset-2"
           >
             {loading ? "Creando cuenta..." : "Registrarme"}
           </button>
         </form>
 
-        <div className="mt-6 text-center text-sm text-gray-600">
+        <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
           ¿Ya tienes una cuenta?{" "}
           <Link
             href="/login"
-            className="font-medium text-emerald-600 hover:text-emerald-500 hover:underline"
+            className="font-medium text-[#1e3a5f] hover:text-emerald-500 hover:underline dark:text-emerald-400"
           >
             Inicia sesión aquí
           </Link>

@@ -41,28 +41,22 @@ export async function POST(req: Request) {
       );
     }
 
-    // Bloquear solo si ya existe una CUENTA con ese RUT
+    // Bloquear si el RUT ya pertenece a un núcleo/usuario
     const existingRutUser = await prisma.user.findUnique({
       where: { rut: normalizedRut },
     });
-    if (existingRutUser) {
+    const existingRutMember = await prisma.familyMember.findFirst({
+      where: { rut: normalizedRut },
+    });
+    if (existingRutUser || existingRutMember) {
       return NextResponse.json(
         {
           error:
-            "Este RUT ya tiene una cuenta registrada. Si no es así, contacta al administrador.",
+            "Este RUT ya pertenece a un núcleo familiar. Si no es así, contacta al administrador.",
         },
         { status: 409 }
       );
     }
-
-    // Determinar si es socio (RUT en núcleo importado/manual)
-    const matchingMember = await prisma.familyMember.findFirst({
-      where: {
-        OR: [{ email: normalizedEmail }, { rut: normalizedRut }],
-      },
-      include: { family: true },
-    });
-    const isSocio = !!matchingMember;
 
     const passwordHash = await bcrypt.hash(password, 10);
 
@@ -72,13 +66,19 @@ export async function POST(req: Request) {
         rut: normalizedRut,
         passwordHash,
         role: "SOCIO",
-        isSocio,
-        inscriptionPaid: isSocio, // socios no pagan inscripción
       },
     });
 
     // Vinculación automática por correo y luego por RUT
-    if (matchingMember && !matchingMember.userId) {
+    const matchingMember = await prisma.familyMember.findFirst({
+      where: {
+        userId: null,
+        OR: [{ email: normalizedEmail }, { rut: normalizedRut }],
+      },
+      include: { family: true },
+    });
+
+    if (matchingMember) {
       await prisma.familyMember.update({
         where: { id: matchingMember.id },
         data: { userId: user.id },

@@ -1,11 +1,47 @@
 import { Resend } from "resend";
-import nodemailer from "nodemailer";
 import { prisma } from "@/lib/prisma";
 import { generateQrDataUrl, getValidationUrl } from "@/lib/qr";
 import {
   renderConfirmacionReservaHtml,
   ConfirmacionReservaEmailProps,
 } from "@/emails/confirmacion-reserva";
+
+export interface SendEmailOptions {
+  to: string;
+  subject: string;
+  html: string;
+}
+
+export interface SendEmailResult {
+  success: boolean;
+  skipped?: boolean;
+  reason?: string;
+  error?: any;
+  data?: any;
+}
+
+export async function sendEmail(opts: SendEmailOptions): Promise<SendEmailResult> {
+  const { to, subject, html } = opts;
+
+  // Try Resend first
+  const resend = getResendClient();
+  if (resend) {
+    try {
+      const from = process.env.EMAIL_FROM || "Parcela SSCC <onboarding@resend.dev>";
+      const response = await resend.emails.send({ from, to, subject, html });
+      if ((response as any)?.error) {
+        return { success: false, error: (response as any).error };
+      }
+      return { success: true, data: (response as any)?.data || response };
+    } catch (error: any) {
+      return { success: false, error: error?.message || String(error) };
+    }
+  }
+
+  // No email provider configured
+  console.warn(`[Email] No hay proveedor de correo configurado. Omitiendo envío a ${to}.`);
+  return { success: false, skipped: true, reason: "NO_EMAIL_PROVIDER" };
+}
 
 export function getResendClient(): Resend | null {
   if ((globalThis as any).__mockResend) {
@@ -16,71 +52,6 @@ export function getResendClient(): Resend | null {
     return null;
   }
   return new Resend(apiKey);
-}
-
-export async function getTransporter(): Promise<any | null> {
-  if ((globalThis as any).__mockTransporter) {
-    return (globalThis as any).__mockTransporter;
-  }
-  let user = process.env.GMAIL_USER;
-  let pass = process.env.GMAIL_APP_PASSWORD;
-  let from = process.env.EMAIL_FROM;
-  if (!user || !pass) {
-    try {
-      const settings = await prisma.appSetting.findMany({
-        where: { key: { in: ["gmail_user", "gmail_app_password", "email_from"] } },
-      });
-      const map: Record<string, string> = {};
-      for (const s of settings) map[s.key] = s.value;
-      if (!user) user = map.gmail_user;
-      if (!pass) pass = map.gmail_app_password;
-      if (!from) from = map.email_from;
-    } catch {
-      // ignore
-    }
-  }
-  if (!user || !pass) return null;
-  (globalThis as any).__cachedGmailFrom = from || user;
-  return nodemailer.createTransport({
-    service: "gmail",
-    auth: { user, pass },
-  });
-}
-
-export async function sendEmail(opts: { to: string; subject: string; html: string }): Promise<{ success: boolean; skipped?: boolean; reason?: string; error?: any; data?: any }> {
-  const transporter = await getTransporter();
-  if (transporter) {
-    try {
-      const info = await transporter.sendMail({
-        from: (globalThis as any).__cachedGmailFrom || process.env.EMAIL_FROM || process.env.GMAIL_USER,
-        to: opts.to,
-        subject: opts.subject,
-        html: opts.html,
-      });
-      return { success: true, data: info };
-    } catch (err: any) {
-      console.error("[Email] Error enviando con Gmail:", err);
-      return { success: false, error: err?.message || String(err) };
-    }
-  }
-  const resend = getResendClient();
-  if (resend) {
-    try {
-      const response = await resend.emails.send({
-        from: process.env.EMAIL_FROM || "Parcela SSCC <onboarding@resend.dev>",
-        to: opts.to,
-        subject: opts.subject,
-        html: opts.html,
-      });
-      if ((response as any)?.error) {
-        return { success: false, error: (response as any).error };
-      }
-      return { success: true, data: (response as any)?.data || response };
-    } catch (err: any) {
-      return { success: false, error: err?.message || String(err) };
-    }
-  }
-  return { success: false, skipped: true, reason: "NO_EMAIL_PROVIDER" };
 }
 
 export interface SendConfirmationEmailResult {
@@ -252,23 +223,42 @@ export async function sendConfirmationEmail(
       validationUrl,
     };
 
+    const resend = getResendClient();
+    if (!resend) {
+      console.warn(
+        `[Email] RESEND_API_KEY no configurada. Omitiendo envío de correo para reserva ${reservation.id}.`
+      );
+      return {
+        success: false,
+        skipped: true,
+        reason: "NO_RESEND_API_KEY",
+      };
+    }
+
     const html = renderConfirmacionReservaHtml(emailProps);
+    const from =
+      process.env.EMAIL_FROM || "Parcela SSCC <onboarding@resend.dev>";
     const subject = `Confirmación de Reserva - ${familyName} (${dateFormatted})`;
 
-    const result = await sendEmail({ to: recipientEmail, subject, html });
-    if (!result.success) {
-      if (result.skipped) {
-        console.warn(
-          `[Email] Sin proveedor de correo configurado. Omitiendo envío para reserva ${reservation.id}.`
-        );
-      } else {
-        console.error(
-          `[Email] Error enviando confirmación a ${recipientEmail}:`,
-          result.error
-        );
-      }
+    const response = await resend.emails.send({
+      from,
+      to: recipientEmail,
+      subject,
+      html,
+    });
+
+    if ((response as any)?.error) {
+      console.error(
+        `[Email] Error de Resend enviando confirmación a ${recipientEmail}:`,
+        (response as any).error
+      );
+      return { success: false, error: (response as any).error };
     }
-    return result;
+
+    return {
+      success: true,
+      data: (response as any)?.data || response,
+    };
   } catch (error: any) {
     console.error("[Email] Error inesperado en sendConfirmationEmail:", error);
     return { success: false, error: error?.message || String(error) };

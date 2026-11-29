@@ -52,7 +52,7 @@ export default function AdminAuditoriaPage() {
   const totalPages = Math.max(1, Math.ceil(data.total / data.pageSize));
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
@@ -63,10 +63,10 @@ export default function AdminAuditoriaPage() {
           <p className="mt-6 text-sm text-gray-500">Cargando...</p>
         ) : (
           <>
-            <div className="mt-6 overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b bg-gray-50">
+                  <tr className="text-left text-gray-500 border-b bg-[#f4f5f7]">
                     <th className="px-4 py-2">Fecha</th>
                     <th className="px-4 py-2">Acción</th>
                     <th className="px-4 py-2">Entidad</th>

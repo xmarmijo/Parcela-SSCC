@@ -41,7 +41,7 @@ export function AdminNav() {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   return (
-    <nav className="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
+    <nav className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-sm border border-gray-200">
       {groups.map((g) => {
         const isActive = g.items.some((i) => i.href === pathname);
         return (
@@ -51,23 +51,23 @@ export function AdminNav() {
               onClick={() => setOpenGroup(openGroup === g.label ? null : g.label)}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-emerald-600 text-white"
-                  : "text-gray-700 hover:bg-emerald-50 hover:text-emerald-700"
+                  ? "bg-[#1e3a5f] text-white"
+                  : "text-gray-700 hover:bg-gray-100"
               }`}
             >
               {g.label} ▾
             </button>
             {openGroup === g.label && (
-              <div className="absolute left-0 top-full z-20 mt-1 min-w-[160px] rounded-lg border border-gray-200 bg-white shadow-lg">
+              <div className="absolute left-0 top-full z-20 mt-1 min-w-[160px] rounded-2xl border border-gray-200 bg-white shadow-lg overflow-hidden">
                 {g.items.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpenGroup(null)}
-                    className={`block px-4 py-2 text-sm ${
+                    className={`block px-4 py-2.5 text-sm transition-colors ${
                       pathname === item.href
-                        ? "bg-emerald-50 text-emerald-700 font-medium"
-                        : "text-gray-700 hover:bg-gray-50"
+                        ? "bg-[#1e3a5f]/5 text-[#1e3a5f] font-semibold border-l-2 border-[#d4a853]"
+                        : "text-gray-700 hover:bg-[#f4f5f7]"
                     }`}
                   >
                     {item.label}
@@ -80,7 +80,7 @@ export function AdminNav() {
       })}
       <a
         href="/api/admin/export"
-        className="ml-auto rounded-lg bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-200"
+        className="ml-auto rounded-lg bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"
       >
         Exportar Excel
       </a>

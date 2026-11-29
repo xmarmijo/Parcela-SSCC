@@ -66,13 +66,13 @@ export default function AdminUsuariosPage() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">Usuarios</h1>
 
-        <form onSubmit={handleCreate} className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-3">
+        <form onSubmit={handleCreate} className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-3">
           <h2 className="text-lg font-semibold text-gray-900">Crear usuario (guardia/admin)</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Correo" required className="rounded-lg border border-gray-300 px-3 py-2 text-sm" />
@@ -83,12 +83,12 @@ export default function AdminUsuariosPage() {
               <option value="SOCIO">SOCIO</option>
             </select>
           </div>
-          <button type="submit" className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">
+          <button type="submit" className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080]">
             Crear usuario
           </button>
         </form>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <div className="flex items-center justify-between mb-3 gap-2">
             <h2 className="text-lg font-semibold text-gray-900">Usuarios registrados</h2>
             <input
@@ -104,7 +104,7 @@ export default function AdminUsuariosPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b bg-gray-50">
+                  <tr className="text-left text-gray-500 border-b bg-[#f4f5f7]">
                     <th className="py-2 px-2">Correo</th>
                     <th className="py-2 px-2">Rol</th>
                     <th className="py-2 px-2">RUT</th>
@@ -158,9 +158,9 @@ export default function AdminUsuariosPage() {
                       </td>
                       <td className="py-2 px-2">
                         {u.isSocio ? (
-                          <span className="text-xs text-emerald-600">Socio</span>
+                          <span className="text-xs text-[#1e3a5f]">Socio</span>
                         ) : u.inscriptionPaid ? (
-                          <span className="text-xs text-emerald-600">Inscrito (pagado)</span>
+                          <span className="text-xs text-[#1e3a5f]">Inscrito (pagado)</span>
                         ) : (
                           <span className="text-xs text-amber-600">Inscripción pendiente</span>
                         )}

@@ -2,37 +2,39 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-white">
+    <main className="min-h-screen bg-[#f4f5f7]">
+      {/* Navbar */}
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
         <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#1e3a5f] text-sm font-bold text-white shadow-sm">
             PS
           </span>
-          <span className="text-lg font-semibold text-gray-900">
-            Parcela SSCC
+          <span className="text-lg font-bold tracking-tight text-[#0f172a]">
+            Parcela <span className="text-[#d4a853]">SSCC</span>
           </span>
         </div>
         <nav className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/login"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-[#1e3a5f]"
           >
             Iniciar sesión
           </Link>
           <Link
             href="/register"
-            className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
+            className="btn-primary"
           >
             Registrarme
           </Link>
         </nav>
       </header>
 
+      {/* Hero */}
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-12 text-center sm:pt-20">
-        <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">
+        <span className="inline-block rounded-full bg-[#1e3a5f]/8 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#1e3a5f]">
           Colegio Sagrados Corazones
         </span>
-        <h1 className="mt-6 text-4xl font-bold leading-tight text-gray-900 sm:text-5xl">
+        <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-[#0f172a] sm:text-5xl">
           Reserva tu día en la Parcela SSCC
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-600">
@@ -44,13 +46,13 @@ export default function Home() {
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href="/reservar"
-            className="rounded-lg bg-emerald-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+            className="btn-primary px-6 py-3 text-base"
           >
             Hacer una reserva
           </Link>
           <Link
             href="/login"
-            className="rounded-lg border border-gray-300 bg-white px-6 py-3 text-base font-semibold text-gray-800 transition-colors hover:border-emerald-500 hover:text-emerald-700"
+            className="btn-secondary px-6 py-3 text-base"
           >
             Ya tengo cuenta
           </Link>
@@ -60,17 +62,20 @@ export default function Home() {
           ¿Primera vez?{" "}
           <Link
             href="/register"
-            className="font-medium text-emerald-600 hover:underline"
+            className="font-medium text-[#1e3a5f] hover:underline"
           >
             Crea tu cuenta aquí
           </Link>
         </p>
       </section>
 
+      {/* Features */}
       <section className="mx-auto grid max-w-5xl gap-5 px-6 pb-20 sm:grid-cols-3">
-        <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-          <div className="text-2xl">📅</div>
-          <h2 className="mt-3 text-base font-semibold text-gray-900">
+        <div className="card">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-[#1e3a5f]/8">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <h2 className="text-base font-bold text-[#0f172a]">
             Reserva por día completo
           </h2>
           <p className="mt-2 text-sm text-gray-600">
@@ -79,9 +84,11 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-          <div className="text-2xl">🏕️</div>
-          <h2 className="mt-3 text-base font-semibold text-gray-900">
+        <div className="card">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-[#d4a853]/12">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4a853" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h2 className="text-base font-bold text-[#0f172a]">
             Espacios con precios propios
           </h2>
           <p className="mt-2 text-sm text-gray-600">
@@ -90,9 +97,11 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-          <div className="text-2xl">🎟️</div>
-          <h2 className="mt-3 text-base font-semibold text-gray-900">
+        <div className="card">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl bg-[#10b981]/10">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <h2 className="text-base font-bold text-[#0f172a]">
             Pago y QR de acceso
           </h2>
           <p className="mt-2 text-sm text-gray-600">
@@ -102,9 +111,9 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-gray-100 bg-white">
+      <footer className="border-t border-gray-200 bg-white">
         <div className="mx-auto max-w-5xl px-6 py-6 text-center text-xs text-gray-500">
-          Parcela SSCC · Colegio Sagrados Corazones
+          Parcela SSCC — Colegio Sagrados Corazones
         </div>
       </footer>
     </main>

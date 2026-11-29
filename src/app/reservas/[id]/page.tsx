@@ -11,7 +11,7 @@ interface Reservation {
   status: string;
   totalAmount: number;
   family?: { name: string } | null;
-  extraPersons: Array<{ id: string; fullName: string; rut?: string | null; isSocio?: boolean; usesPool: boolean }>;
+  extraPersons: Array<{ id: string; fullName: string; usesPool: boolean }>;
   addOns: Array<{
     id: string;
     quantity: number;
@@ -37,7 +37,6 @@ export default function ReservaDetallePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [paying, setPaying] = useState(false);
-  const [editing, setEditing] = useState(false);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -102,41 +101,6 @@ export default function ReservaDetallePage() {
     }
   };
 
-  const handlePayBalance = async () => {
-    if (!reservation) return;
-    const paid = (reservation.payments || [])
-      .filter((p: any) => p.status === "APPROVED")
-      .reduce((s: number, p: any) => s + Number(p.amount), 0);
-    const balance = Number(reservation.totalAmount) - paid;
-    if (balance <= 0) return;
-    setError(null);
-    setPaying(true);
-    try {
-      const res = await fetch("/api/payments/create-preference", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reservationId: reservation.id, amount: balance }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "No se pudo iniciar el pago.");
-        return;
-      }
-      const url = data.isTest
-        ? data.sandbox_init_point || data.init_point
-        : data.init_point || data.sandbox_init_point;
-      if (url) {
-        window.location.href = url;
-        return;
-      }
-      setError("Mercado Pago no devolvió un enlace de pago.");
-    } catch {
-      setError("Error de conexión al iniciar el pago.");
-    } finally {
-      setPaying(false);
-    }
-  };
-
   const handleCancel = async () => {
     if (!reservation) return;
     if (!confirm("¿Seguro que quieres cancelar esta reserva?")) return;
@@ -158,66 +122,8 @@ export default function ReservaDetallePage() {
 
   const qrToken = reservation?.qrTokens?.[0]?.token;
 
-  const saveEdit = async (extraPersons: any[], addOns: any[]) => {
-    if (!reservation) return;
-    try {
-      const res = await fetch(`/api/reservations/${reservation.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ extraPersons, addOns }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "No se pudo actualizar la reserva.");
-        return;
-      }
-      setReservation(data);
-    } catch {
-      setError("Error de conexión al actualizar.");
-    }
-  };
-
-  const handleAddGuestDetail = async () => {
-    if (!reservation) return;
-    const name = prompt("Nombre del invitado:");
-    if (!name?.trim()) return;
-    const rut = prompt("RUT (opcional):") ?? "";
-    const pool = confirm("¿Usa piscina?");
-    const newGuests = [
-      ...reservation.extraPersons.map((p) => ({
-        fullName: p.fullName,
-        rut: p.rut,
-        isSocio: p.isSocio,
-        usesPool: p.usesPool,
-      })),
-      { fullName: name.trim(), rut: rut.trim() || null, usesPool: pool },
-    ];
-    const newAddOns = reservation.addOns.map((a) => ({
-      addOnSpaceId: a.addOnSpace?.name || "",
-      quantity: a.quantity,
-    }));
-    await saveEdit(newGuests, newAddOns);
-  };
-
-  const handleRemoveGuestDetail = async (guestId: string) => {
-    if (!reservation) return;
-    const newGuests = reservation.extraPersons
-      .filter((p) => p.id !== guestId)
-      .map((p) => ({
-        fullName: p.fullName,
-        rut: p.rut,
-        isSocio: p.isSocio,
-        usesPool: p.usesPool,
-      }));
-    const newAddOns = reservation.addOns.map((a) => ({
-      addOnSpaceId: a.addOnSpace?.name || "",
-      quantity: a.quantity,
-    }));
-    await saveEdit(newGuests, newAddOns);
-  };
-
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
 
@@ -234,15 +140,15 @@ export default function ReservaDetallePage() {
         {loading ? (
           <p className="mt-8 text-sm text-gray-500">Cargando...</p>
         ) : !reservation ? (
-          <div className="mt-6 rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
+          <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
             <p className="text-gray-600">Reserva no encontrada.</p>
-            <Link href="/mis-reservas" className="mt-4 inline-block text-emerald-700 underline">
+            <Link href="/mis-reservas" className="mt-4 inline-block text-[#1e3a5f] underline">
               Volver a mis reservas
             </Link>
           </div>
         ) : (
           <div className="mt-6 space-y-4">
-            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-sm text-gray-500">
@@ -258,7 +164,7 @@ export default function ReservaDetallePage() {
                     })}
                   </p>
                 </div>
-                <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700">
+                <span className="rounded-full border border-gray-200 bg-[#f4f5f7] px-3 py-1 text-xs font-medium text-gray-700">
                   {STATUS_LABEL[reservation.status] || reservation.status}
                 </span>
               </div>
@@ -277,37 +183,19 @@ export default function ReservaDetallePage() {
                 <div className="flex justify-between">
                   <span className="text-gray-600">Invitados extra</span>
                   <span className="font-medium text-gray-900">
-                    {reservation.extraPersons.length > 0 ? (
-                      <ul className="text-right space-y-0.5">
-                        {reservation.extraPersons.map((p) => (
-                          <li key={p.id}>
-                            {p.fullName}
-                            {p.rut ? (
-                              <span className="ml-1 text-xs text-gray-500">
-                                ({p.rut})
-                              </span>
-                            ) : null}
-                            {p.usesPool ? (
-                              <span className="ml-1 text-xs text-blue-700">
-                                (piscina)
-                              </span>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      "Sin invitados extra"
-                  )}
-                  {(reservation.status === "PENDIENTE_PAGO" || reservation.status === "CONFIRMADA") && (
-                    <div className="mt-2">
-                      <button onClick={handleAddGuestDetail} className="text-xs text-emerald-600 hover:underline">+ Agregar invitado</button>
-                    </div>
-                  )}
+                    {reservation.extraPersons.length > 0
+                      ? reservation.extraPersons
+                          .map(
+                            (p) =>
+                              `${p.fullName}${p.usesPool ? " (con piscina)" : ""}`
+                          )
+                          .join(", ")
+                      : "Sin invitados extra"}
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-gray-100 pt-3">
                   <span className="font-semibold text-gray-800">Total</span>
-                  <span className="text-lg font-bold text-emerald-700">
+                  <span className="text-lg font-bold text-[#1e3a5f]">
                     ${Number(reservation.totalAmount).toLocaleString("es-CL")} CLP
                   </span>
                 </div>
@@ -315,7 +203,7 @@ export default function ReservaDetallePage() {
             </div>
 
             {qrToken && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
                 <p className="text-sm font-medium text-emerald-800">
                   Tu pase de acceso está listo
                 </p>
@@ -325,45 +213,9 @@ export default function ReservaDetallePage() {
                   alt="Código QR de acceso"
                   className="mx-auto mt-4 h-56 w-56 rounded-lg border border-emerald-200 bg-white p-2"
                 />
-                <p className="mt-3 break-all font-mono text-xs text-emerald-700">
+                <p className="mt-3 break-all font-mono text-xs text-[#1e3a5f]">
                   {qrToken}
                 </p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  <a
-                    href={`/api/qr/${qrToken}`}
-                    download={`qr-${qrToken}.png`}
-                    className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
-                  >
-                    Descargar QR
-                  </a>
-                  <button
-                    onClick={() => window.print()}
-                    className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                  >
-                    Imprimir comprobante
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {reservation.payments.length > 0 && (
-              <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                <h2 className="text-lg font-semibold text-gray-900 mb-3">Comprobantes de pago</h2>
-                <ul className="divide-y divide-gray-100">
-                  {reservation.payments.map((p) => (
-                    <li key={p.id} className="py-2 text-sm flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <p className="font-medium text-gray-900">
-                          {p.status === "APPROVED" ? "Pago aprobado" : p.status}
-                        </p>
-                        <p className="text-xs text-gray-500">Ref: {p.id}</p>
-                      </div>
-                      <span className="font-semibold text-gray-900">
-                        ${Number(p.amount).toLocaleString("es-CL")} CLP
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             )}
 
@@ -373,7 +225,7 @@ export default function ReservaDetallePage() {
                   <button
                     onClick={handlePay}
                     disabled={paying}
-                    className="rounded-lg bg-emerald-600 px-6 py-2.5 font-medium text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+                    className="rounded-lg bg-[#1e3a5f] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#2a5080] disabled:opacity-50"
                   >
                     {paying
                       ? "Procesando..."
@@ -383,30 +235,15 @@ export default function ReservaDetallePage() {
                   </button>
                   <button
                     onClick={handleCancel}
-                    className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                    className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#f4f5f7]"
                   >
                     Cancelar reserva
                   </button>
                 </>
               )}
-              {reservation.status === "CONFIRMADA" && (() => {
-                const paid = (reservation.payments || [])
-                  .filter((p: any) => p.status === "APPROVED")
-                  .reduce((s: number, p: any) => s + Number(p.amount), 0);
-                const balance = Number(reservation.totalAmount) - paid;
-                return balance > 0 ? (
-                  <button
-                    onClick={handlePayBalance}
-                    disabled={paying}
-                    className="rounded-lg bg-amber-600 px-6 py-2.5 font-medium text-white transition-colors hover:bg-amber-700 disabled:opacity-50"
-                  >
-                    {paying ? "Procesando..." : `Pagar diferencia ($${balance.toLocaleString("es-CL")} CLP)`}
-                  </button>
-                ) : null;
-              })()}
               <Link
                 href="/mis-reservas"
-                className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-gray-50"
+                className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#f4f5f7]"
               >
                 Volver
               </Link>

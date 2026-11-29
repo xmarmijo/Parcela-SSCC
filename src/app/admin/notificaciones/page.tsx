@@ -39,7 +39,7 @@ export default function AdminNotificacionesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <AppNav />
         <AdminNav />
@@ -48,7 +48,7 @@ export default function AdminNotificacionesPage() {
           Envío manual de recordatorios y resúmenes por correo (Gmail).
         </p>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">Recordatorios de reserva</h2>
             <p className="text-sm text-gray-600">
@@ -57,7 +57,7 @@ export default function AdminNotificacionesPage() {
             <button
               onClick={sendReminders}
               disabled={loadingR}
-              className="mt-3 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="mt-3 rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
             >
               {loadingR ? "Enviando..." : "Enviar recordatorios"}
             </button>
@@ -77,7 +77,7 @@ export default function AdminNotificacionesPage() {
             <button
               onClick={sendWeekly}
               disabled={loadingW}
-              className="mt-3 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="mt-3 rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
             >
               {loadingW ? "Enviando..." : "Enviar resumen semanal"}
             </button>
@@ -89,7 +89,7 @@ export default function AdminNotificacionesPage() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
           <strong>Configuración requerida:</strong> agrega en Vercel las variables
           <code className="mx-1 rounded bg-amber-100 px-1">GMAIL_USER</code> (tu correo Gmail) y
           <code className="mx-1 rounded bg-amber-100 px-1">GMAIL_APP_PASSWORD</code> (contraseña de aplicación de Gmail).

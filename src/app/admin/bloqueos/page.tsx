@@ -52,14 +52,14 @@ export default function AdminBloqueosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <AppNav />
         <AdminNav />
         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">Fechas bloqueadas</h1>
         <p className="mt-2 text-sm text-gray-600">Cierra la parcela por mantenimiento (no se podrán reservar).</p>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 mb-3">Cierre semanal recurrente</h2>
           <p className="text-sm text-gray-600 mb-3">Marca los días de la semana que estarán siempre cerrados (mantenimiento).</p>
           <div className="flex flex-wrap gap-3">
@@ -79,7 +79,7 @@ export default function AdminBloqueosPage() {
                       body: JSON.stringify({ blockedWeekdays: next }),
                     });
                   }}
-                  className="h-4 w-4 text-emerald-600 rounded border-gray-300"
+                  className="h-4 w-4 text-[#1e3a5f] rounded border-gray-300"
                 />
                 {w}
               </label>
@@ -87,7 +87,7 @@ export default function AdminBloqueosPage() {
           </div>
         </div>
 
-        <form onSubmit={handleAdd} className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm space-y-3">
+        <form onSubmit={handleAdd} className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-3">
           <input
             type="date"
             value={date}
@@ -101,12 +101,12 @@ export default function AdminBloqueosPage() {
             placeholder="Motivo (opcional)"
             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
-          <button type="submit" className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">
+          <button type="submit" className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080]">
             Bloquear fecha
           </button>
         </form>
 
-        <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           {loading ? (
             <p className="text-sm text-gray-500">Cargando...</p>
           ) : dates.length === 0 ? (
