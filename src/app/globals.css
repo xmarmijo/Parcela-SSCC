@@ -16,27 +16,7 @@ body {
   position: relative;
 }
 
-/* Watermark */
-body::after {
-  content: "";
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 80vw;
-  height: 80vw;
-  max-width: 900px;
-  max-height: 900px;
-  background: url("/logo-sscc.png") no-repeat center center;
-  background-size: contain;
-  opacity: 0.06;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body.no-watermark::after {
-  display: none;
-}
+/* Watermark removed */
 
 @layer components {
   .card {
