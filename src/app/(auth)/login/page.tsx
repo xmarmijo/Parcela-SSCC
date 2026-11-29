@@ -157,7 +157,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F0F8FF] dark:bg-gray-950">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F4FCFF] dark:bg-gray-950">
       <Suspense fallback={<div className="text-gray-600">Cargando formulario...</div>}>
         <LoginForm />
       </Suspense>

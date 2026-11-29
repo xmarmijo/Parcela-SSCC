@@ -58,7 +58,7 @@ export default function MisReservasPage() {
   }, [load]);
 
   return (
-    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F4FCFF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
 
@@ -117,7 +117,7 @@ export default function MisReservasPage() {
                     </div>
                     <span
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                        STATUS_STYLE[r.status] || "border-gray-200 bg-[#F0F8FF] text-gray-700"
+                        STATUS_STYLE[r.status] || "border-gray-200 bg-[#F4FCFF] text-gray-700"
                       }`}
                     >
                       {STATUS_LABEL[r.status] || r.status}

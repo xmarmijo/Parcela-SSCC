@@ -214,7 +214,7 @@ export default function ReservarPage() {
   const poolUsersCount = extraGuests.filter((g) => g.usesPool).length;
 
   return (
-    <div className="min-h-screen bg-[#F0F8FF] py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F4FCFF] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <AppNav />
         {/* Header */}
@@ -244,7 +244,7 @@ export default function ReservarPage() {
               </span>
               .
             </p>
-            <div className="bg-[#F0F8FF] rounded-lg p-4 mb-6 space-y-2 border text-sm">
+            <div className="bg-[#F4FCFF] rounded-lg p-4 mb-6 space-y-2 border text-sm">
               <p>
                 <span className="font-semibold text-gray-700">ID Reserva:</span>{" "}
                 {successReservation.id}
@@ -437,7 +437,7 @@ export default function ReservarPage() {
                   </p>
 
                   {/* Add guest input */}
-                  <div className="bg-[#F0F8FF] p-3.5 rounded-lg border border-gray-200 mb-4">
+                  <div className="bg-[#F4FCFF] p-3.5 rounded-lg border border-gray-200 mb-4">
                     <div className="flex flex-col sm:flex-row gap-3">
                       <input
                         type="text"

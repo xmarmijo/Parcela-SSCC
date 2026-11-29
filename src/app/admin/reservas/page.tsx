@@ -51,7 +51,7 @@ function AdminReservasInner() {
   const totalPages = Math.max(1, Math.ceil(data.total / data.pageSize));
 
   return (
-    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F4FCFF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
@@ -111,7 +111,7 @@ function AdminReservasInner() {
             <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b bg-[#F0F8FF]">
+                  <tr className="text-left text-gray-500 border-b bg-[#F4FCFF]">
                     <th className="px-4 py-2">Familia</th>
                     <th className="px-4 py-2">Fecha</th>
                     <th className="px-4 py-2">Estado</th>
