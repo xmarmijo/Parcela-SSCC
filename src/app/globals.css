@@ -23,11 +23,13 @@ body::after {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 500px;
-  height: 500px;
+  width: 70vw;
+  height: 70vw;
+  max-width: 800px;
+  max-height: 800px;
   background: url("/logo-sscc.png") no-repeat center center;
   background-size: contain;
-  opacity: 0.03;
+  opacity: 0.04;
   pointer-events: none;
   z-index: 0;
 }
@@ -64,10 +66,10 @@ body::after {
     @apply bg-gray-50;
   }
   .table th {
-    @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200;
+    @apply px-4 py-3 text-left text-xs font-bold text-[#1e3a5f] uppercase tracking-wider border-b-2 border-[#1e3a5f]/20 bg-[#1e3a5f]/5;
   }
   .table td {
-    @apply px-4 py-3 border-b border-gray-100;
+    @apply px-4 py-3 border-b border-gray-200 text-[#0f172a] font-medium;
   }
   .table tbody tr {
     @apply transition-colors hover:bg-gray-50;
