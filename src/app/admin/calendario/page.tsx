@@ -48,7 +48,7 @@ export default function AdminCalendarioPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <AppNav />
         <AdminNav />
@@ -64,7 +64,7 @@ export default function AdminCalendarioPage() {
           <p className="mt-6 text-sm text-gray-500">Cargando...</p>
         ) : (
           <div className="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-            <div className="grid grid-cols-7 text-center text-xs font-semibold text-gray-500 bg-[#f4f5f7] border-b">
+            <div className="grid grid-cols-7 text-center text-xs font-semibold text-gray-500 bg-[#F0F8FF] border-b">
               {["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"].map((d) => (
                 <div key={d} className="py-2">{d}</div>
               ))}
@@ -89,7 +89,7 @@ export default function AdminCalendarioPage() {
                     {total > 0 && (
                       <div className="mt-1 text-[10px] text-gray-600">
                         <div>{total} reserva{total > 1 ? "s" : ""}</div>
-                        {info.confirmed > 0 && <div className="text-[#1e3a5f]">✓ {info.confirmed}</div>}
+                        {info.confirmed > 0 && <div className="text-[#2C5F8A]">✓ {info.confirmed}</div>}
                         {info.pending > 0 && <div className="text-amber-700">⏳ {info.pending}</div>}
                       </div>
                     )}
@@ -131,7 +131,7 @@ export default function AdminCalendarioPage() {
                       <td className="py-2">${Number(r.totalAmount).toLocaleString("es-CL")}</td>
                       <td className="py-2 text-xs">{r.addOns?.map((a: any) => a.addOnSpace?.name).join(", ") || "Parcela"}</td>
                       <td className="py-2">
-                        <a href={`/reservas/${r.id}`} className="text-[#1e3a5f] hover:underline text-xs">Ver detalle</a>
+                        <a href={`/reservas/${r.id}`} className="text-[#2C5F8A] hover:underline text-xs">Ver detalle</a>
                       </td>
                     </tr>
                   ))}

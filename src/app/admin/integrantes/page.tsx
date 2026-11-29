@@ -18,7 +18,7 @@ export default function AdminIntegrantesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
@@ -35,7 +35,7 @@ export default function AdminIntegrantesPage() {
           <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-gray-500 border-b bg-[#f4f5f7]">
+                <tr className="text-left text-gray-500 border-b bg-[#F0F8FF]">
                   <th className="px-4 py-2">Integrante</th>
                   <th className="px-4 py-2">Parentesco</th>
                   <th className="px-4 py-2">RUT</th>
@@ -53,7 +53,7 @@ export default function AdminIntegrantesPage() {
                     <td className="px-4 py-2">{m.family?.name}</td>
                     <td className="px-4 py-2">{m.family?.owner?.email ?? "Sin titular"}</td>
                     <td className="px-4 py-2">
-                      <Link href={`/admin/familias/${m.family?.id}`} className="text-[#1e3a5f] hover:underline text-xs">
+                      <Link href={`/admin/familias/${m.family?.id}`} className="text-[#2C5F8A] hover:underline text-xs">
                         Ir a la familia
                       </Link>
                     </td>

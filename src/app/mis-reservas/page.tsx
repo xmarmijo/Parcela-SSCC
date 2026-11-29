@@ -58,7 +58,7 @@ export default function MisReservasPage() {
   }, [load]);
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
 
@@ -68,7 +68,7 @@ export default function MisReservasPage() {
           </h1>
           <Link
             href="/reservar"
-            className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080]"
+            className="rounded-lg bg-[#2C5F8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#3B7DD8]"
           >
             Nueva reserva
           </Link>
@@ -87,7 +87,7 @@ export default function MisReservasPage() {
             <p className="text-gray-600">Todavía no tienes reservas.</p>
             <Link
               href="/reservar"
-              className="mt-4 inline-block rounded-lg bg-[#1e3a5f] px-5 py-2 font-medium text-white hover:bg-[#2a5080]"
+              className="mt-4 inline-block rounded-lg bg-[#2C5F8A] px-5 py-2 font-medium text-white hover:bg-[#3B7DD8]"
             >
               Hacer mi primera reserva
             </Link>
@@ -117,7 +117,7 @@ export default function MisReservasPage() {
                     </div>
                     <span
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                        STATUS_STYLE[r.status] || "border-gray-200 bg-[#f4f5f7] text-gray-700"
+                        STATUS_STYLE[r.status] || "border-gray-200 bg-[#F0F8FF] text-gray-700"
                       }`}
                     >
                       {STATUS_LABEL[r.status] || r.status}

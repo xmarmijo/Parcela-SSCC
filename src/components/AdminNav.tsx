@@ -51,7 +51,7 @@ export function AdminNav() {
               onClick={() => setOpenGroup(openGroup === g.label ? null : g.label)}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-[#1e3a5f] text-white"
+                  ? "bg-[#2C5F8A] text-white"
                   : "text-gray-700 hover:bg-gray-100"
               }`}
             >
@@ -66,8 +66,8 @@ export function AdminNav() {
                     onClick={() => setOpenGroup(null)}
                     className={`block px-4 py-2.5 text-sm transition-colors ${
                       pathname === item.href
-                        ? "bg-[#1e3a5f]/5 text-[#1e3a5f] font-semibold border-l-2 border-[#d4a853]"
-                        : "text-gray-700 hover:bg-[#f4f5f7]"
+                        ? "bg-[#2C5F8A]/5 text-[#2C5F8A] font-semibold border-l-2 border-[#5BA3E0]"
+                        : "text-gray-700 hover:bg-[#F0F8FF]"
                     }`}
                   >
                     {item.label}

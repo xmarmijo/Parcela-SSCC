@@ -26,7 +26,7 @@ export default function AdminFamiliasPage() {
   const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize ?? 20)));
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
@@ -39,7 +39,7 @@ export default function AdminFamiliasPage() {
             placeholder="Buscar por nombre, RUT o correo"
             className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
-          <button onClick={() => { setPage(1); load(1); }} className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080]">
+          <button onClick={() => { setPage(1); load(1); }} className="rounded-lg bg-[#2C5F8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#3B7DD8]">
             Buscar
           </button>
         </div>
@@ -50,7 +50,7 @@ export default function AdminFamiliasPage() {
           <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-gray-500 border-b bg-[#f4f5f7]">
+                <tr className="text-left text-gray-500 border-b bg-[#F0F8FF]">
                   <th className="px-4 py-2">Código</th>
                   <th className="px-4 py-2">Familia</th>
                   <th className="px-4 py-2">Titular</th>
@@ -69,7 +69,7 @@ export default function AdminFamiliasPage() {
                     </td>
                     <td className="px-4 py-2">{f.members?.length ?? 0}</td>
                     <td className="px-4 py-2">
-                      <Link href={`/admin/familias/${f.id}`} className="text-[#1e3a5f] hover:underline">
+                      <Link href={`/admin/familias/${f.id}`} className="text-[#2C5F8A] hover:underline">
                         Ver
                       </Link>
                     </td>

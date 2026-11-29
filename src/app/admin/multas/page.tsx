@@ -83,7 +83,7 @@ export default function AdminMultasPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <AppNav />
         <AdminNav />
@@ -106,7 +106,7 @@ export default function AdminMultasPage() {
                     key={f.id}
                     type="button"
                     onClick={() => selectFamily(f)}
-                    className="block w-full text-left px-3 py-2 text-sm hover:bg-[#1e3a5f]/5"
+                    className="block w-full text-left px-3 py-2 text-sm hover:bg-[#2C5F8A]/5"
                   >
                     <span className="font-medium">{f.name}</span>
                     <span className="ml-2 text-xs text-gray-500">
@@ -118,7 +118,7 @@ export default function AdminMultasPage() {
             )}
           </div>
           {selectedFamily && (
-            <p className="text-xs text-[#1e3a5f]">
+            <p className="text-xs text-[#2C5F8A]">
               Seleccionada: {selectedFamily.name} ({selectedFamily.owner?.email})
             </p>
           )}
@@ -147,7 +147,7 @@ export default function AdminMultasPage() {
             required
             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
-          <button type="submit" className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080]">
+          <button type="submit" className="rounded-lg bg-[#2C5F8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#3B7DD8]">
             Emitir multa
           </button>
         </form>
@@ -176,7 +176,7 @@ export default function AdminMultasPage() {
                     <td className="py-2">{f.paidAt ? "Pagada" : "Pendiente"}</td>
                     <td className="py-2">
                       {!f.paidAt && (
-                        <button onClick={() => handleMarkPaid(f.id)} className="text-xs text-[#1e3a5f] hover:underline">
+                        <button onClick={() => handleMarkPaid(f.id)} className="text-xs text-[#2C5F8A] hover:underline">
                           Marcar pagada
                         </button>
                       )}

@@ -104,7 +104,7 @@ function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
             placeholder="socio@ejemplo.cl"
           />
           {errors.email && (
@@ -125,7 +125,7 @@ function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] text-gray-900 bg-white dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700"
             placeholder="••••••••"
           />
           {errors.password && (
@@ -136,7 +136,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 px-4 bg-[#1e3a5f] hover:bg-[#2a5080] disabled:opacity-50 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#1e3a5f] focus:ring-offset-2"
+          className="w-full py-2.5 px-4 bg-[#2C5F8A] hover:bg-[#3B7DD8] disabled:opacity-50 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#2C5F8A] focus:ring-offset-2"
         >
           {loading ? "Iniciando sesión..." : "Ingresar"}
         </button>
@@ -146,7 +146,7 @@ function LoginForm() {
         ¿No tienes una cuenta aún?{" "}
         <Link
           href="/register"
-          className="font-medium text-[#1e3a5f] hover:text-emerald-500 hover:underline dark:text-emerald-400"
+          className="font-medium text-[#2C5F8A] hover:text-emerald-500 hover:underline dark:text-emerald-400"
         >
           Regístrate aquí
         </Link>
@@ -157,7 +157,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#f4f5f7] dark:bg-gray-950">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-[#F0F8FF] dark:bg-gray-950">
       <Suspense fallback={<div className="text-gray-600">Cargando formulario...</div>}>
         <LoginForm />
       </Suspense>

@@ -138,7 +138,7 @@ export default function FamiliaPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
 
@@ -172,12 +172,12 @@ export default function FamiliaPage() {
                 value={familyName}
                 onChange={(e) => setFamilyName(e.target.value)}
                 placeholder="Nombre de la familia"
-                className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
+                className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#2C5F8A] focus:outline-none focus:ring-2 focus:ring-[#2C5F8A]"
               />
               <button
                 type="submit"
                 disabled={creating}
-                className="rounded-lg bg-[#1e3a5f] px-5 py-2 font-medium text-white transition-colors hover:bg-[#2a5080] disabled:opacity-50"
+                className="rounded-lg bg-[#2C5F8A] px-5 py-2 font-medium text-white transition-colors hover:bg-[#3B7DD8] disabled:opacity-50"
               >
                 {creating ? "Creando..." : "Crear familia"}
               </button>
@@ -213,7 +213,7 @@ export default function FamiliaPage() {
                           {m.exAlumno ? " · Exalumno" : ""}
                         </p>
                         {(m.email || m.user?.email) && (
-                          <p className="text-xs text-[#1e3a5f]">
+                          <p className="text-xs text-[#2C5F8A]">
                             {m.email || m.user?.email}
                           </p>
                         )}
@@ -263,7 +263,7 @@ export default function FamiliaPage() {
                       type="text"
                       value={memberName}
                       onChange={(e) => setMemberName(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#2C5F8A] focus:outline-none focus:ring-2 focus:ring-[#2C5F8A]"
                       placeholder="Ej: María Armijo"
                     />
                   </div>
@@ -274,7 +274,7 @@ export default function FamiliaPage() {
                     <select
                       value={relation}
                       onChange={(e) => setRelation(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#2C5F8A] focus:outline-none focus:ring-2 focus:ring-[#2C5F8A]"
                     >
                       <option value="titular">Titular</option>
                       <option value="cónyuge">Cónyuge</option>
@@ -290,7 +290,7 @@ export default function FamiliaPage() {
                       type="email"
                       value={memberEmail}
                       onChange={(e) => setMemberEmail(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#2C5F8A] focus:outline-none focus:ring-2 focus:ring-[#2C5F8A]"
                       placeholder="correo@ejemplo.cl"
                     />
                   </div>
@@ -302,7 +302,7 @@ export default function FamiliaPage() {
                       type="password"
                       value={memberPassword}
                       onChange={(e) => setMemberPassword(e.target.value)}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#1e3a5f] focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#2C5F8A] focus:outline-none focus:ring-2 focus:ring-[#2C5F8A]"
                       placeholder="Mínimo 6 caracteres"
                     />
                   </div>
@@ -314,7 +314,7 @@ export default function FamiliaPage() {
                 <button
                   type="submit"
                   disabled={adding}
-                  className="rounded-lg bg-[#1e3a5f] px-5 py-2 font-medium text-white transition-colors hover:bg-[#2a5080] disabled:opacity-50"
+                  className="rounded-lg bg-[#2C5F8A] px-5 py-2 font-medium text-white transition-colors hover:bg-[#3B7DD8] disabled:opacity-50"
                 >
                   {adding ? "Agregando..." : "Agregar integrante"}
                 </button>

@@ -30,7 +30,7 @@ export default function AdminEspaciosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <AppNav />
         <AdminNav />
@@ -43,7 +43,7 @@ export default function AdminEspaciosPage() {
           <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-gray-500 border-b bg-[#f4f5f7]">
+                <tr className="text-left text-gray-500 border-b bg-[#F0F8FF]">
                   <th className="px-4 py-2">Espacio</th>
                   <th className="px-4 py-2">Precio (CLP)</th>
                   <th className="px-4 py-2">Capacidad</th>

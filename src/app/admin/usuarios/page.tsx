@@ -66,7 +66,7 @@ export default function AdminUsuariosPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
@@ -83,7 +83,7 @@ export default function AdminUsuariosPage() {
               <option value="SOCIO">SOCIO</option>
             </select>
           </div>
-          <button type="submit" className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080]">
+          <button type="submit" className="rounded-lg bg-[#2C5F8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#3B7DD8]">
             Crear usuario
           </button>
         </form>
@@ -104,7 +104,7 @@ export default function AdminUsuariosPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b bg-[#f4f5f7]">
+                  <tr className="text-left text-gray-500 border-b bg-[#F0F8FF]">
                     <th className="py-2 px-2">Correo</th>
                     <th className="py-2 px-2">Rol</th>
                     <th className="py-2 px-2">RUT</th>
@@ -158,9 +158,9 @@ export default function AdminUsuariosPage() {
                       </td>
                       <td className="py-2 px-2">
                         {u.isSocio ? (
-                          <span className="text-xs text-[#1e3a5f]">Socio</span>
+                          <span className="text-xs text-[#2C5F8A]">Socio</span>
                         ) : u.inscriptionPaid ? (
-                          <span className="text-xs text-[#1e3a5f]">Inscrito (pagado)</span>
+                          <span className="text-xs text-[#2C5F8A]">Inscrito (pagado)</span>
                         ) : (
                           <span className="text-xs text-amber-600">Inscripción pendiente</span>
                         )}

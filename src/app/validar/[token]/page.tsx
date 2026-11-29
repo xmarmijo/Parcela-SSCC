@@ -32,7 +32,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] py-10 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
+    <div className="min-h-screen bg-[#F0F8FF] py-10 px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
       <div className="w-full max-w-xl">
         {/* Parcela SSCC Header */}
         <div className="text-center mb-8">
@@ -155,7 +155,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
                 </div>
                 <div className="flex justify-between py-1">
                   <span className="text-gray-500">Estado:</span>
-                  <span className="font-medium text-[#1e3a5f]">
+                  <span className="font-medium text-[#2C5F8A]">
                     {result.qrRecord?.reservation?.status}
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
                         (person: any) => (
                           <div
                             key={person.id}
-                            className="flex justify-between text-xs text-gray-700 bg-[#f4f5f7] p-2 rounded"
+                            className="flex justify-between text-xs text-gray-700 bg-[#F0F8FF] p-2 rounded"
                           >
                             <span>{person.fullName}</span>
                             <span className="text-gray-500">
@@ -220,7 +220,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
         {/* State: VALID (First Use) */}
         {result.status === "VALID" && (
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-emerald-200">
-            <div className="bg-[#1e3a5f] p-6 text-white text-center">
+            <div className="bg-[#2C5F8A] p-6 text-white text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500 bg-opacity-40 mb-3">
                 <svg
                   className="w-10 h-10"
@@ -326,7 +326,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
                         (person: any) => (
                           <div
                             key={person.id}
-                            className="flex justify-between text-xs text-gray-700 bg-[#f4f5f7] p-2 rounded"
+                            className="flex justify-between text-xs text-gray-700 bg-[#F0F8FF] p-2 rounded"
                           >
                             <span className="font-medium">
                               {person.fullName}
@@ -351,7 +351,7 @@ export default async function ValidarPage(props: ValidarPageProps) {
               <div className="pt-2 text-center">
                 <Link
                   href="/"
-                  className="inline-block px-5 py-2.5 bg-[#1e3a5f] text-white text-sm font-medium rounded-lg hover:bg-[#2a5080] transition"
+                  className="inline-block px-5 py-2.5 bg-[#2C5F8A] text-white text-sm font-medium rounded-lg hover:bg-[#3B7DD8] transition"
                 >
                   Finalizar control
                 </Link>

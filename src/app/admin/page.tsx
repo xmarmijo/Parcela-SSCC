@@ -62,11 +62,11 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
-        <h1 className="text-3xl font-extrabold tracking-tight text-[#0f172a]">Panel de Administración</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#1A3A5C]">Panel de Administración</h1>
         <p className="mt-1 text-sm text-gray-500">Resumen general de la parcela y estado de los servicios.</p>
 
         {/* Stat cards */}
@@ -84,7 +84,7 @@ export default function AdminDashboardPage() {
 
         {/* Service status */}
         <div className="mt-8">
-          <h2 className="text-lg font-bold text-[#0f172a] mb-4">Estado de servicios</h2>
+          <h2 className="text-lg font-bold text-[#1A3A5C] mb-4">Estado de servicios</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
             {services.map((s: any, i: number) => (
               <div key={i} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md transition-all">
@@ -92,7 +92,7 @@ export default function AdminDashboardPage() {
                   <div className={`mt-0.5 h-2.5 w-2.5 rounded-full flex-shrink-0 ${serviceStatusDot(s.status)}`} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-[#0f172a] truncate">{s.name}</p>
+                      <p className="text-sm font-semibold text-[#1A3A5C] truncate">{s.name}</p>
                       <span className={`badge ${serviceStatusColor(s.status)}`}>{s.status === "ok" ? "OK" : s.status === "warning" ? "Pendiente" : "Error"}</span>
                     </div>
                     <p className="text-xs text-gray-500 mt-0.5">{s.description}</p>
@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
         {/* Charts */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-[#0f172a] mb-4">Reservas por estado</h2>
+            <h2 className="text-lg font-bold text-[#1A3A5C] mb-4">Reservas por estado</h2>
             <div className="flex items-center gap-6">
               <div
                 className="w-32 h-32 rounded-full flex-shrink-0"
@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
                   >
                     <span className="inline-block w-3 h-3 rounded-full" style={{ backgroundColor: statusColors[s.status] ?? "#94a3b8" }} />
                     <span className="text-gray-600">{s.status}</span>
-                    <span className="font-semibold text-[#0f172a] ml-auto">{s.count}</span>
+                    <span className="font-semibold text-[#1A3A5C] ml-auto">{s.count}</span>
                   </a>
                 ))}
               </div>
@@ -130,7 +130,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-[#0f172a] mb-4">Días más usados (este mes)</h2>
+            <h2 className="text-lg font-bold text-[#1A3A5C] mb-4">Días más usados (este mes)</h2>
             <div className="space-y-2">
               {[...(data.dayStats ?? [])].sort((a: any, b: any) => b.count - a.count).map((d: any) => {
                 const pct = Math.round((d.count / maxDay) * 100);
@@ -138,10 +138,10 @@ export default function AdminDashboardPage() {
                   <div key={d.day}>
                     <div className="flex justify-between text-xs mb-1">
                       <span className="text-gray-600">{d.day}</span>
-                      <span className="font-semibold text-[#0f172a]">{d.count}</span>
+                      <span className="font-semibold text-[#1A3A5C]">{d.count}</span>
                     </div>
                     <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">
-                      <div className="h-full rounded-full bg-[#1e3a5f]" style={{ width: `${pct}%` }} />
+                      <div className="h-full rounded-full bg-[#2C5F8A]" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
                 );
@@ -152,12 +152,12 @@ export default function AdminDashboardPage() {
 
         {/* Top families */}
         <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-bold text-[#0f172a] mb-4">Familias más activas</h2>
+          <h2 className="text-lg font-bold text-[#1A3A5C] mb-4">Familias más activas</h2>
           <div className="space-y-2 text-sm">
             {(data.topFamilies ?? []).map((f: any, i: number) => (
               <div key={i} className="flex justify-between py-1.5 border-b border-gray-100 last:border-0">
                 <span className="text-gray-700">{f.name}</span>
-                <span className="font-semibold text-[#0f172a]">{f.count} reserva{f.count !== 1 ? "s" : ""}</span>
+                <span className="font-semibold text-[#1A3A5C]">{f.count} reserva{f.count !== 1 ? "s" : ""}</span>
               </div>
             ))}
           </div>
@@ -166,7 +166,7 @@ export default function AdminDashboardPage() {
         {/* Recent reservations */}
         <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-            <h2 className="text-lg font-bold text-[#0f172a]">Últimas reservas</h2>
+            <h2 className="text-lg font-bold text-[#1A3A5C]">Últimas reservas</h2>
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -199,7 +199,7 @@ export default function AdminDashboardPage() {
                     <td className="font-medium">{r.family?.name ?? "-"}</td>
                     <td>{new Date(r.date).toLocaleDateString("es-CL", { timeZone: "UTC" })}</td>
                     <td>
-                      <a href={`/admin/reservas?status=${r.status}`} className="text-[#1e3a5f] hover:underline font-medium">
+                      <a href={`/admin/reservas?status=${r.status}`} className="text-[#2C5F8A] hover:underline font-medium">
                         {r.status}
                       </a>
                     </td>
@@ -220,9 +220,9 @@ export default function AdminDashboardPage() {
 
 function StatCard({ title, value, href, placeholder }: { title: string; value: any; href: string; placeholder?: string }) {
   return (
-    <Link href={href} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md hover:border-[#d4a853] transition-all">
+    <Link href={href} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-md hover:border-[#5BA3E0] transition-all">
       <p className="text-xs text-gray-500 font-medium uppercase tracking-wide">{title}</p>
-      <p className="mt-1 text-2xl font-bold text-[#1e3a5f]">{value ?? placeholder ?? "-"}</p>
+      <p className="mt-1 text-2xl font-bold text-[#2C5F8A]">{value ?? placeholder ?? "-"}</p>
     </Link>
   );
 }

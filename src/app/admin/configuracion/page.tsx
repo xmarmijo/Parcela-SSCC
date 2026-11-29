@@ -81,7 +81,7 @@ export default function AdminConfiguracionPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f4f5f7] px-4 py-8">
+      <div className="min-h-screen bg-[#F0F8FF] px-4 py-8">
         <div className="mx-auto max-w-3xl">
           <AppNav />
           <AdminNav />
@@ -92,7 +92,7 @@ export default function AdminConfiguracionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
         <AdminNav />
@@ -179,7 +179,7 @@ export default function AdminConfiguracionPage() {
           </section>
 
           {msg && (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-[#1e3a5f]">
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-[#2C5F8A]">
               {msg}
             </div>
           )}
@@ -187,7 +187,7 @@ export default function AdminConfiguracionPage() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-[#1e3a5f] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
+            className="rounded-lg bg-[#2C5F8A] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#3B7DD8] disabled:opacity-50"
           >
             {saving ? "Guardando..." : "Guardar configuración"}
           </button>

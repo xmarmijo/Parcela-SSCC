@@ -123,7 +123,7 @@ export default function ReservaDetallePage() {
   const qrToken = reservation?.qrTokens?.[0]?.token;
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
 
@@ -142,7 +142,7 @@ export default function ReservaDetallePage() {
         ) : !reservation ? (
           <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
             <p className="text-gray-600">Reserva no encontrada.</p>
-            <Link href="/mis-reservas" className="mt-4 inline-block text-[#1e3a5f] underline">
+            <Link href="/mis-reservas" className="mt-4 inline-block text-[#2C5F8A] underline">
               Volver a mis reservas
             </Link>
           </div>
@@ -164,7 +164,7 @@ export default function ReservaDetallePage() {
                     })}
                   </p>
                 </div>
-                <span className="rounded-full border border-gray-200 bg-[#f4f5f7] px-3 py-1 text-xs font-medium text-gray-700">
+                <span className="rounded-full border border-gray-200 bg-[#F0F8FF] px-3 py-1 text-xs font-medium text-gray-700">
                   {STATUS_LABEL[reservation.status] || reservation.status}
                 </span>
               </div>
@@ -195,7 +195,7 @@ export default function ReservaDetallePage() {
                 </div>
                 <div className="flex justify-between border-t border-gray-100 pt-3">
                   <span className="font-semibold text-gray-800">Total</span>
-                  <span className="text-lg font-bold text-[#1e3a5f]">
+                  <span className="text-lg font-bold text-[#2C5F8A]">
                     ${Number(reservation.totalAmount).toLocaleString("es-CL")} CLP
                   </span>
                 </div>
@@ -213,7 +213,7 @@ export default function ReservaDetallePage() {
                   alt="Código QR de acceso"
                   className="mx-auto mt-4 h-56 w-56 rounded-lg border border-emerald-200 bg-white p-2"
                 />
-                <p className="mt-3 break-all font-mono text-xs text-[#1e3a5f]">
+                <p className="mt-3 break-all font-mono text-xs text-[#2C5F8A]">
                   {qrToken}
                 </p>
               </div>
@@ -225,7 +225,7 @@ export default function ReservaDetallePage() {
                   <button
                     onClick={handlePay}
                     disabled={paying}
-                    className="rounded-lg bg-[#1e3a5f] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#2a5080] disabled:opacity-50"
+                    className="rounded-lg bg-[#2C5F8A] px-6 py-2.5 font-medium text-white transition-colors hover:bg-[#3B7DD8] disabled:opacity-50"
                   >
                     {paying
                       ? "Procesando..."
@@ -235,7 +235,7 @@ export default function ReservaDetallePage() {
                   </button>
                   <button
                     onClick={handleCancel}
-                    className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#f4f5f7]"
+                    className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#F0F8FF]"
                   >
                     Cancelar reserva
                   </button>
@@ -243,7 +243,7 @@ export default function ReservaDetallePage() {
               )}
               <Link
                 href="/mis-reservas"
-                className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#f4f5f7]"
+                className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#F0F8FF]"
               >
                 Volver
               </Link>

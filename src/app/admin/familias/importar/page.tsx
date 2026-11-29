@@ -39,7 +39,7 @@ export default function ImportarFamiliasPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <AppNav />
         <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">
@@ -72,7 +72,7 @@ export default function ImportarFamiliasPage() {
           <button
             onClick={handleImport}
             disabled={!file || loading}
-            className="rounded-lg bg-[#1e3a5f] px-5 py-2 font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
+            className="rounded-lg bg-[#2C5F8A] px-5 py-2 font-medium text-white hover:bg-[#3B7DD8] disabled:opacity-50"
           >
             {loading ? "Importando..." : "Importar"}
           </button>

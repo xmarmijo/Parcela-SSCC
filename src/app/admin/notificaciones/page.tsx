@@ -39,7 +39,7 @@ export default function AdminNotificacionesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <AppNav />
         <AdminNav />
@@ -57,7 +57,7 @@ export default function AdminNotificacionesPage() {
             <button
               onClick={sendReminders}
               disabled={loadingR}
-              className="mt-3 rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
+              className="mt-3 rounded-lg bg-[#2C5F8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#3B7DD8] disabled:opacity-50"
             >
               {loadingR ? "Enviando..." : "Enviar recordatorios"}
             </button>
@@ -77,7 +77,7 @@ export default function AdminNotificacionesPage() {
             <button
               onClick={sendWeekly}
               disabled={loadingW}
-              className="mt-3 rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080] disabled:opacity-50"
+              className="mt-3 rounded-lg bg-[#2C5F8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#3B7DD8] disabled:opacity-50"
             >
               {loadingW ? "Enviando..." : "Enviar resumen semanal"}
             </button>

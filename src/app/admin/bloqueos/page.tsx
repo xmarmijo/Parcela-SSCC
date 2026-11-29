@@ -52,7 +52,7 @@ export default function AdminBloqueosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <AppNav />
         <AdminNav />
@@ -79,7 +79,7 @@ export default function AdminBloqueosPage() {
                       body: JSON.stringify({ blockedWeekdays: next }),
                     });
                   }}
-                  className="h-4 w-4 text-[#1e3a5f] rounded border-gray-300"
+                  className="h-4 w-4 text-[#2C5F8A] rounded border-gray-300"
                 />
                 {w}
               </label>
@@ -101,7 +101,7 @@ export default function AdminBloqueosPage() {
             placeholder="Motivo (opcional)"
             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
-          <button type="submit" className="rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2a5080]">
+          <button type="submit" className="rounded-lg bg-[#2C5F8A] px-4 py-2 text-sm font-medium text-white hover:bg-[#3B7DD8]">
             Bloquear fecha
           </button>
         </form>

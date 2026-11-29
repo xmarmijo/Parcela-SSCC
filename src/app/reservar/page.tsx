@@ -214,7 +214,7 @@ export default function ReservarPage() {
   const poolUsersCount = extraGuests.filter((g) => g.usesPool).length;
 
   return (
-    <div className="min-h-screen bg-[#f4f5f7] py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F0F8FF] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <AppNav />
         {/* Header */}
@@ -244,7 +244,7 @@ export default function ReservarPage() {
               </span>
               .
             </p>
-            <div className="bg-[#f4f5f7] rounded-lg p-4 mb-6 space-y-2 border text-sm">
+            <div className="bg-[#F0F8FF] rounded-lg p-4 mb-6 space-y-2 border text-sm">
               <p>
                 <span className="font-semibold text-gray-700">ID Reserva:</span>{" "}
                 {successReservation.id}
@@ -309,7 +309,7 @@ export default function ReservarPage() {
                   <p className="text-xs text-gray-500 mb-3">
                     Los integrantes de tu núcleo no pagan entrada. Para agregar o
                     editar integrantes ve a{" "}
-                    <a href="/familia" className="font-medium text-[#1e3a5f] underline">
+                    <a href="/familia" className="font-medium text-[#2C5F8A] underline">
                       Mi familia
                     </a>
                     .
@@ -328,7 +328,7 @@ export default function ReservarPage() {
                   ) : family.members.length === 0 ? (
                     <p className="text-sm text-gray-600">
                       La familia &quot;{family.name}&quot; aún no tiene integrantes.{" "}
-                      <a href="/familia" className="font-medium text-[#1e3a5f] underline">
+                      <a href="/familia" className="font-medium text-[#2C5F8A] underline">
                         Agrégalos aquí
                       </a>
                       .
@@ -341,7 +341,7 @@ export default function ReservarPage() {
                           className="rounded-full bg-emerald-50 px-3 py-1 text-sm text-emerald-800"
                         >
                           {m.fullName}{" "}
-                          <span className="text-[#1e3a5f]">· {m.relation}</span>
+                          <span className="text-[#2C5F8A]">· {m.relation}</span>
                         </li>
                       ))}
                     </ul>
@@ -363,7 +363,7 @@ export default function ReservarPage() {
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                     required
-                    className="w-full sm:w-72 px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#1e3a5f] focus:border-[#1e3a5f] text-gray-900"
+                    className="w-full sm:w-72 px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#2C5F8A] focus:border-[#2C5F8A] text-gray-900"
                   />
                 </div>
 
@@ -398,7 +398,7 @@ export default function ReservarPage() {
                                 type="checkbox"
                                 checked={isChecked}
                                 onChange={() => handleToggleSpace(space.id)}
-                                className="h-5 w-5 text-green-600 rounded border-gray-300 focus:ring-[#1e3a5f]"
+                                className="h-5 w-5 text-green-600 rounded border-gray-300 focus:ring-[#2C5F8A]"
                               />
                               <div>
                                 <span className="text-sm font-semibold text-gray-900 capitalize">
@@ -437,21 +437,21 @@ export default function ReservarPage() {
                   </p>
 
                   {/* Add guest input */}
-                  <div className="bg-[#f4f5f7] p-3.5 rounded-lg border border-gray-200 mb-4">
+                  <div className="bg-[#F0F8FF] p-3.5 rounded-lg border border-gray-200 mb-4">
                     <div className="flex flex-col sm:flex-row gap-3">
                       <input
                         type="text"
                         placeholder="Nombre completo del invitado"
                         value={newGuestName}
                         onChange={(e) => setNewGuestName(e.target.value)}
-                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 focus:ring-[#1e3a5f] focus:border-[#1e3a5f]"
+                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 focus:ring-[#2C5F8A] focus:border-[#2C5F8A]"
                       />
                       <label className="flex items-center space-x-2 text-sm text-gray-700 select-none py-1">
                         <input
                           type="checkbox"
                           checked={newGuestPool}
                           onChange={(e) => setNewGuestPool(e.target.checked)}
-                          className="h-4 w-4 text-green-600 rounded border-gray-300 focus:ring-[#1e3a5f]"
+                          className="h-4 w-4 text-green-600 rounded border-gray-300 focus:ring-[#2C5F8A]"
                         />
                         <span>Usa piscina</span>
                       </label>
