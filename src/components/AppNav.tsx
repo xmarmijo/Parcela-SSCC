@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
+import { NotificationBell } from "@/components/NotificationBell";
 
 export function AppNav() {
   const session = useSession()?.data;
@@ -13,6 +14,7 @@ export function AppNav() {
         <img src="/logo-sscc-full.png" alt="SSCC" className="h-10 object-contain" />
       </Link>
       <div className="flex flex-wrap items-center gap-1 text-sm">
+        <NotificationBell />
         {isAdmin && (
           <Link
             href="/admin"

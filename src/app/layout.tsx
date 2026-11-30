@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     icon: "/logo-sscc.png",
     apple: "/logo-sscc.png",
   },
+  manifest: "/manifest.json",
   openGraph: {
     title: "Parcela SSCC — Sistema de Reservas",
     description: "Sistema de reservas exclusivo para las familias socias del Colegio Sagrados Corazones.",

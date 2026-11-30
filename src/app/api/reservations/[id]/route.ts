@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { logAudit } from "@/lib/audit";
 
 type RouteContext = {
   params: Promise<{ id: string }> | { id: string };
@@ -120,6 +121,8 @@ export async function DELETE(req: Request, context: RouteContext) {
       where: { id },
       data: { status: "CANCELADA" },
     });
+
+    logAudit("reservation.cancel", "reservation", id, session.user.id, `Estado anterior: ${reservation.status}`);
 
     return NextResponse.json(updated);
   } catch (error) {

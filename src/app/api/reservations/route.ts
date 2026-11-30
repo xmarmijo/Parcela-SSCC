@@ -3,6 +3,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { calculateTotal } from "@/lib/pricing";
+import { logAudit } from "@/lib/audit";
 
 const extraPersonSchema = z.object({
   fullName: z.string().trim().min(1, "El nombre del invitado es obligatorio"),
@@ -395,6 +396,9 @@ export async function POST(req: Request) {
         console.error("Error sending confirmation email for free reservation:", e);
       }
     }
+
+    // Audit log
+    logAudit("reservation.create", "reservation", reservation.id, session.user.id, `Familia: ${reservation.family?.name}, Fecha: ${rawDate}`);
 
     return NextResponse.json(reservation, { status: 201 });
   } catch (error) {
