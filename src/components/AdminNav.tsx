@@ -10,7 +10,6 @@ const groups = [
     label: "Gestión",
     items: [
       { href: "/admin/familias", label: "Familias" },
-      { href: "/admin/integrantes", label: "Sin cuenta" },
       { href: "/admin/usuarios", label: "Usuarios" },
     ],
   },
