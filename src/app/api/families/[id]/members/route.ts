@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 const addMemberSchema = z.object({
   fullName: z.string().trim().min(1, "El nombre completo es obligatorio"),
   relation: z.string().trim().min(1, "El parentesco o relación es obligatorio"),
+  rut: z.string().trim().optional().nullable().or(z.literal("")),
   email: z
     .string()
     .trim()
@@ -94,7 +95,7 @@ export async function POST(req: Request, context: RouteContext) {
       );
     }
 
-    const { fullName, relation, email, password } = parseResult.data;
+    const { fullName, relation, email, rut, password } = parseResult.data;
     let userId: string | undefined = undefined;
 
     if (email && email.trim() !== "") {
@@ -114,10 +115,21 @@ export async function POST(req: Request, context: RouteContext) {
         user = await prisma.user.create({
           data: {
             email: normalizedEmail,
+            rut: rut && rut.trim() !== "" ? rut.trim() : null,
             passwordHash,
             role: "SOCIO",
+            isSocio: false,
+            inscriptionPaid: true, // Family member of a socio → no inscription needed
           },
         });
+      } else {
+        // Existing user being linked → mark as paid if not socio
+        if (!user.isSocio) {
+          await prisma.user.update({
+            where: { id: user.id },
+            data: { inscriptionPaid: true },
+          });
+        }
       }
 
       userId = user.id;
@@ -127,6 +139,7 @@ export async function POST(req: Request, context: RouteContext) {
       data: {
         fullName,
         relation,
+        rut: rut && rut.trim() !== "" ? rut.trim() : null,
         familyId,
         ...(userId ? { userId } : {}),
       },
