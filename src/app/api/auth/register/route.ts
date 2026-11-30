@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { normalizeRut } from "@/lib/rut";
+import { normalizeRut, isValidRut } from "@/lib/rut";
 
 const registerSchema = z.object({
   email: z.string().email("Formato de email inválido"),
@@ -30,6 +30,12 @@ export async function POST(req: Request) {
     const { email, password, rut } = parseResult.data;
     const normalizedEmail = email.trim().toLowerCase();
     const normalizedRut = normalizeRut(rut);
+  if (!isValidRut(normalizedRut)) {
+    return NextResponse.json(
+      { error: "El RUT ingresado no es válido." },
+      { status: 400 }
+    );
+  }
 
     const existingUser = await prisma.user.findUnique({
       where: { email: normalizedEmail },

@@ -6,6 +6,7 @@ import { calculateTotal } from "@/lib/pricing";
 
 const extraPersonSchema = z.object({
   fullName: z.string().trim().min(1, "El nombre del invitado es obligatorio"),
+  rut: z.string().trim().optional().nullable(),
   usesPool: z.boolean().optional().default(false),
 });
 
@@ -109,6 +110,31 @@ export async function POST(req: Request) {
       );
     }
 
+    // Check if date is blocked
+    const blocked = await prisma.blockedDate.findUnique({ where: { date: bookingDate } });
+    if (blocked) {
+      return NextResponse.json(
+        { error: `La parcela está cerrada ese día${blocked.reason ? ` (${blocked.reason})` : ""}.` },
+        { status: 400 }
+      );
+    }
+
+    // Check recurring weekday blocks
+    try {
+      const weekdaySetting = await prisma.appSetting.findUnique({ where: { key: "blocked_weekdays" } });
+      if (weekdaySetting?.value) {
+        const blockedWeekdays = weekdaySetting.value.split(",").map((x) => Number(x)).filter((n) => !isNaN(n));
+        if (blockedWeekdays.includes(bookingDate.getUTCDay())) {
+          return NextResponse.json(
+            { error: "La parcela está cerrada ese día (mantenimiento semanal)." },
+            { status: 400 }
+          );
+        }
+      }
+    } catch {
+      // ignore
+    }
+
     // Determine target family
     let targetFamilyId = familyId;
 
@@ -162,6 +188,24 @@ export async function POST(req: Request) {
       }
     }
 
+    // Check for unpaid fines
+    const unpaidFines = await prisma.fine.count({
+      where: {
+        familyId: targetFamilyId!,
+        paidAt: null,
+      },
+    });
+
+    if (unpaidFines > 0) {
+      return NextResponse.json(
+        {
+          error:
+            "Tu familia tiene multas pendientes. Regularízalas con la administración antes de reservar.",
+        },
+        { status: 400 }
+      );
+    }
+
     // Check for existing active reservation for family+date (409)
     const existingReservation = await prisma.reservation.findFirst({
       where: {
@@ -185,6 +229,47 @@ export async function POST(req: Request) {
 
     // Fetch add-on spaces to calculate prices server-side
     const availableSpaces = await prisma.addOnSpace.findMany();
+
+    // Check quincho availability (max per day, 1 per family)
+    for (const addOn of addOns) {
+      const space = availableSpaces.find(
+        (s) => s.id === addOn.addOnSpaceId || s.name === addOn.addOnSpaceId
+      );
+      if (space && space.dailyLimit) {
+        const bookedCount = await prisma.reservationAddOn.count({
+          where: {
+            addOnSpaceId: space.id,
+            reservation: {
+              date: bookingDate,
+              status: { not: "CANCELADA" },
+            },
+          },
+        });
+        if (bookedCount >= space.dailyLimit) {
+          return NextResponse.json(
+            { error: `No hay disponibilidad de ${space.name} para esa fecha (límite: ${space.dailyLimit}).` },
+            { status: 400 }
+          );
+        }
+        // Check if this family already booked this space
+        const familyBooked = await prisma.reservationAddOn.count({
+          where: {
+            addOnSpaceId: space.id,
+            reservation: {
+              familyId: targetFamilyId,
+              date: bookingDate,
+              status: { not: "CANCELADA" },
+            },
+          },
+        });
+        if (familyBooked > 0) {
+          return NextResponse.json(
+            { error: `Tu familia ya tiene reservado ${space.name} para esa fecha.` },
+            { status: 400 }
+          );
+        }
+      }
+    }
 
     // Verify all requested addOns exist
     for (const addOn of addOns) {
@@ -216,13 +301,14 @@ export async function POST(req: Request) {
         data: {
           familyId: targetFamilyId!,
           date: bookingDate,
-          status: "PENDIENTE_PAGO",
+          status: totalAmount <= 0 ? "CONFIRMADA" : "PENDIENTE_PAGO",
           totalAmount,
           extraPersons:
             extraPersons.length > 0
               ? {
                   create: extraPersons.map((p) => ({
                     fullName: p.fullName,
+                    rut: p.rut ? p.rut.trim() : null,
                     usesPool: Boolean(p.usesPool),
                   })),
                 }
@@ -272,6 +358,26 @@ export async function POST(req: Request) {
         );
       }
       throw err;
+    }
+
+    // Auto-confirm free reservations: create QR token
+    if (totalAmount <= 0) {
+      const existingQr = await prisma.qrToken.findFirst({ where: { reservationId: reservation.id } });
+      if (!existingQr) {
+        await prisma.qrToken.create({
+          data: {
+            token: crypto.randomUUID(),
+            reservationId: reservation.id,
+          },
+        });
+      }
+      // Send confirmation email (non-blocking)
+      try {
+        const { sendConfirmationEmail } = await import("@/lib/email");
+        await sendConfirmationEmail(reservation.id);
+      } catch (e) {
+        console.error("Error sending confirmation email for free reservation:", e);
+      }
     }
 
     return NextResponse.json(reservation, { status: 201 });

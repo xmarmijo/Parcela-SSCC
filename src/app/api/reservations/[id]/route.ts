@@ -109,9 +109,9 @@ export async function DELETE(req: Request, context: RouteContext) {
       );
     }
 
-    if (reservation.status !== "PENDIENTE_PAGO") {
+    if (reservation.status === "CANCELADA" || reservation.status === "COMPLETADA") {
       return NextResponse.json(
-        { error: "Solo se pueden cancelar reservas en estado PENDIENTE_PAGO" },
+        { error: "No se puede cancelar una reserva ya cancelada o completada." },
         { status: 400 }
       );
     }
