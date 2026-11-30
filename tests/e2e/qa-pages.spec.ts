@@ -61,7 +61,7 @@ test("Perfil page loads", async ({ page }) => {
 test("Admin dashboard loads", async ({ page }) => {
   await loginAsAdmin(page);
   await page.goto("/admin");
-  await expect(page.getByText(/Panel de Administración/i)).toBeVisible({ timeout: 10000 });
+  await expect(page.getByRole("heading", { name: /Panel de Administración/i })).toBeVisible({ timeout: 10000 });
   await expect(page.getByText(/Estado de servicios/i)).toBeVisible();
 });
 
