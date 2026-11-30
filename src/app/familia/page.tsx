@@ -221,20 +221,53 @@ export default function FamiliaPage() {
                           </p>
                         )}
                       </div>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          if (!confirm(`Eliminar a ${m.fullName}?`)) return;
-                          const res = await fetch(
-                            `/api/families/${family!.id}/members/${m.id}`,
-                            { method: "DELETE" }
-                          );
-                          if (res.ok) load();
-                        }}
-                        className="text-xs text-red-600 hover:text-red-800"
-                      >
-                        Eliminar
-                      </button>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const name = prompt("Nombre:", m.fullName);
+                            if (name === null) return;
+                            const rut = prompt("RUT (dejar vacío para quitar):", m.rut ?? "");
+                            if (rut === null) return;
+                            const email = prompt("Correo (dejar vacío para quitar):", m.email || m.user?.email || "");
+                            if (email === null) return;
+                            const res = await fetch(
+                              `/api/families/${family!.id}/members/${m.id}`,
+                              {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                  fullName: name.trim() || m.fullName,
+                                  rut: rut.trim() || null,
+                                  email: email.trim() || null,
+                                }),
+                              }
+                            );
+                            if (res.ok) load();
+                            else {
+                              const d = await res.json();
+                              alert(d.error || "Error");
+                            }
+                          }}
+                          className="text-xs text-[#2C5F8A] hover:underline"
+                        >
+                          Editar
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (!confirm(`Eliminar a ${m.fullName}?`)) return;
+                            const res = await fetch(
+                              `/api/families/${family!.id}/members/${m.id}`,
+                              { method: "DELETE" }
+                            );
+                            if (res.ok) load();
+                          }}
+                          className="text-xs text-red-600 hover:text-red-800"
+                        >
+                          Eliminar
+                        </button>
+                      </div>
                     </li>
                   ))}
                 </ul>
