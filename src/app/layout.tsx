@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SessionProvider } from "next-auth/react";
 import { ToastProvider } from "@/components/Toast";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { IdleTimeout } from "@/components/IdleTimeout";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -58,6 +59,7 @@ export default function RootLayout({
       >
         <SessionProvider>
           <ToastProvider>{children}</ToastProvider>
+          <IdleTimeout />
         </SessionProvider>
         <GoogleAnalytics />
       </body>
