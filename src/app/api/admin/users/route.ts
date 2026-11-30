@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import { logAudit } from "@/lib/audit";
 
 const schema = z.object({
   email: z.string().email(),
@@ -47,6 +48,7 @@ export async function POST(req: Request) {
     const user = await prisma.user.create({
       data: { email, passwordHash, role, rut: null },
     });
+    logAudit("user.create", "user", user.id, session.user.id, `Email: ${email}, Rol: ${role}`);
     return NextResponse.json(user, { status: 201 });
   } catch (error) {
     console.error("Error:", error);

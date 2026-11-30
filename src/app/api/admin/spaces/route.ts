@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { logAudit } from "@/lib/audit";
 
 const updateSchema = z.object({
   pricePerUnit: z.number().int().nonnegative().optional(),
@@ -37,6 +38,7 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: "Datos inválidos" }, { status: 400 });
     }
     const space = await prisma.addOnSpace.update({ where: { id }, data: parsed.data });
+    logAudit("space.update", "space", id, session.user.id, `Precio: ${parsed.data.pricePerUnit}, Capacidad: ${parsed.data.capacityGuests}`);
     return NextResponse.json(space);
   } catch (error) {
     console.error("Error:", error);

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { normalizeRut, isValidRut } from "@/lib/rut";
+import { logAudit } from "@/lib/audit";
 
 const schema = z.object({
   password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres").optional(),
@@ -49,6 +50,7 @@ export async function PATCH(req: Request, context: RouteContext) {
       return NextResponse.json({ error: "Nada que actualizar" }, { status: 400 });
     }
     const user = await prisma.user.update({ where: { id }, data, select: { id: true, email: true, role: true } });
+    logAudit("user.update", "user", id, session.user.id, `Campos: ${Object.keys(data).join(", ")}`);
     return NextResponse.json(user);
   } catch (error) {
     console.error("Error:", error);
@@ -67,6 +69,7 @@ export async function DELETE(_req: Request, context: RouteContext) {
       return NextResponse.json({ error: "No puedes eliminar tu propia cuenta" }, { status: 400 });
     }
     await prisma.user.delete({ where: { id } });
+    logAudit("user.delete", "user", id, session.user.id);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Error:", error);
