@@ -58,7 +58,7 @@ describe("Reservations and AddOnSpace API endpoints", () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          date: "2026-11-20",
+          date: "2026-12-20",
         }),
       });
 
@@ -123,7 +123,7 @@ describe("Reservations and AddOnSpace API endpoints", () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          date: "2026-11-25",
+          date: "2026-12-25",
           extraPersons: [
             { fullName: "Primo Juan", usesPool: true },
             { fullName: "Tío Carlos", usesPool: false },
@@ -164,7 +164,7 @@ describe("Reservations and AddOnSpace API endpoints", () => {
       (prisma.reservation as any).findFirst = async () => ({
         id: "res-existing",
         familyId: "family-1",
-        date: new Date("2026-11-25T00:00:00.000Z"),
+        date: new Date("2026-12-25T00:00:00.000Z"),
         status: "PENDIENTE_PAGO",
       });
 
@@ -172,7 +172,7 @@ describe("Reservations and AddOnSpace API endpoints", () => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          date: "2026-11-25",
+          date: "2026-12-25",
         }),
       });
 
