@@ -33,6 +33,7 @@ export default function FamiliaPage() {
 
   const [memberName, setMemberName] = useState("");
   const [relation, setRelation] = useState("hijo/a");
+  const [memberRut, setMemberRut] = useState("");
   const [memberEmail, setMemberEmail] = useState("");
   const [memberPassword, setMemberPassword] = useState("");
   const [memberMsg, setMemberMsg] = useState<string | null>(null);
@@ -116,6 +117,7 @@ export default function FamiliaPage() {
         body: JSON.stringify({
           fullName: memberName.trim(),
           relation,
+          rut: memberRut.trim() || undefined,
           email: memberEmail.trim() || undefined,
           password: memberPassword.trim() || undefined,
         }),
@@ -126,6 +128,7 @@ export default function FamiliaPage() {
         return;
       }
       setMemberName("");
+      setMemberRut("");
       setMemberEmail("");
       setMemberPassword("");
       setMemberMsg("Integrante agregado correctamente.");
@@ -281,6 +284,18 @@ export default function FamiliaPage() {
                       <option value="hijo/a">Hijo/a</option>
                       <option value="otro">Otro</option>
                     </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-sm font-medium text-gray-700">
+                      RUT (opcional)
+                    </label>
+                    <input
+                      type="text"
+                      value={memberRut}
+                      onChange={(e) => setMemberRut(e.target.value)}
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-[#2C5F8A] focus:outline-none focus:ring-2 focus:ring-[#2C5F8A]"
+                      placeholder="12345678-9"
+                    />
                   </div>
                   <div>
                     <label className="mb-1 block text-sm font-medium text-gray-700">
