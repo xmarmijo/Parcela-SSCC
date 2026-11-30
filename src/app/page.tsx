@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -14,7 +16,11 @@ const jsonLd = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth();
+  if (session?.user) {
+    redirect("/reservar");
+  }
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
       <script

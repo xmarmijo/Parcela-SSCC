@@ -10,7 +10,7 @@ export function AppNav() {
 
   return (
     <nav className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-3 shadow-md border border-gray-200">
-      <Link href="/" className="flex items-center gap-2">
+      <Link href={session ? "/reservar" : "/"} className="flex items-center gap-2">
         <img src="/logo-sscc-full.png" alt="SSCC" className="h-10 object-contain" />
       </Link>
       <div className="flex flex-wrap items-center gap-1 text-sm">
