@@ -142,6 +142,15 @@ function LoginForm() {
         </button>
       </form>
 
+      <div className="mt-4 text-center text-sm">
+        <Link
+          href="/forgot-password"
+          className="font-medium text-[#2C5F8A] hover:underline"
+        >
+          ¿Olvidaste tu contraseña?
+        </Link>
+      </div>
+
       <div className="mt-6 text-center text-sm text-gray-600">
         ¿No tienes una cuenta aún?{" "}
         <Link

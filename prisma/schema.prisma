@@ -47,6 +47,8 @@ model User {
   role            Role     @default(SOCIO)
   isSocio         Boolean  @default(false)
   inscriptionPaid Boolean  @default(false)
+  passwordResetToken   String?
+  passwordResetExpires DateTime?
   createdAt       DateTime @default(now())
 
   // Back-reference: the family this user owns (populated via Family.ownerId)
