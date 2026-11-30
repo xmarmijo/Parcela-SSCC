@@ -17,6 +17,21 @@ export async function GET() {
     if (!session?.user?.id || session.user.role !== "ADMIN") {
       return NextResponse.json({ error: "No autorizado" }, { status: 403 });
     }
+    // Auto-fix: family members of socios should not need inscription
+    const familyMembers = await prisma.familyMember.findMany({
+      where: { userId: { not: null } },
+      include: { family: { include: { owner: true } } },
+    });
+    for (const fm of familyMembers) {
+      if (fm.userId && fm.family.ownerId && fm.family.ownerId !== fm.userId) {
+        // This user is a family member (not the owner) of a socio family
+        await prisma.user.updateMany({
+          where: { id: fm.userId, isSocio: false, inscriptionPaid: false },
+          data: { inscriptionPaid: true },
+        });
+      }
+    }
+
     const users = await prisma.user.findMany({
       select: { id: true, email: true, role: true, rut: true, isSocio: true, inscriptionPaid: true, createdAt: true },
       orderBy: { createdAt: "desc" },
