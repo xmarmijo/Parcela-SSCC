@@ -205,6 +205,57 @@ export default function ReservaDetallePage() {
               </div>
             </div>
 
+          {reservation.status === "PENDIENTE_PAGO" && (
+            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h2 className="text-lg font-bold text-[#1A3A5C] mb-3">Editar invitados</h2>
+              <div className="space-y-2">
+                {reservation.extraPersons.map((p: any) => (
+                  <div key={p.id} className="flex items-center justify-between rounded-lg border border-gray-100 p-3">
+                    <span className="text-sm">{p.fullName} {p.usesPool ? "(con piscina)" : ""}</span>
+                    <button
+                      onClick={async () => {
+                        const newGuests = reservation.extraPersons.filter((g: any) => g.id !== p.id).map((g: any) => ({ fullName: g.fullName, rut: g.rut, usesPool: g.usesPool }));
+                        const res = await fetch(`/api/reservations/${reservation.id}`, {
+                          method: "PATCH",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ extraPersons: newGuests }),
+                        });
+                        if (res.ok) await load();
+                      }}
+                      className="text-xs text-red-600 hover:underline"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 flex gap-2">
+                <input type="text" placeholder="Nombre del invitado" className="input flex-1" id="newGuestName" />
+                <label className="flex items-center gap-1 text-xs">
+                  <input type="checkbox" id="newGuestPool" className="h-4 w-4" /> Piscina
+                </label>
+                <button
+                  onClick={async () => {
+                    const nameInput = document.getElementById("newGuestName") as HTMLInputElement;
+                    const poolInput = document.getElementById("newGuestPool") as HTMLInputElement;
+                    const name = nameInput?.value?.trim();
+                    if (!name) return;
+                    const newGuests = [...reservation.extraPersons.map((g: any) => ({ fullName: g.fullName, rut: g.rut, usesPool: g.usesPool })), { fullName: name, usesPool: poolInput?.checked || false }];
+                    const res = await fetch(`/api/reservations/${reservation.id}`, {
+                      method: "PATCH",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ extraPersons: newGuests }),
+                    });
+                    if (res.ok) { await load(); if (nameInput) nameInput.value = ""; }
+                  }}
+                  className="btn-primary text-xs"
+                >
+                  Agregar
+                </button>
+              </div>
+            </div>
+          )}
+
             {qrToken && (
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
                 <p className="text-sm font-medium text-emerald-800">
