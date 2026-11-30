@@ -250,6 +250,12 @@ export default function ReservaDetallePage() {
               >
                 Volver
               </Link>
+              <button
+                onClick={() => window.print()}
+                className="btn-secondary"
+              >
+                Descargar PDF
+              </button>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(`Reserva Parcela SSCC`)}`}
                 target="_blank"

@@ -18,6 +18,14 @@ body {
 
 /* Watermark removed */
 
+/* Print styles for PDF export */
+@media print {
+  body::after { display: none !important; }
+  nav, .btn-secondary, .btn-primary, .btn-ghost, button { display: none !important; }
+  .min-h-screen { min-height: auto !important; }
+  main { padding: 0 !important; }
+}
+
 @layer components {
   .card {
     @apply rounded-2xl border border-gray-200 bg-white p-6 shadow-sm;
