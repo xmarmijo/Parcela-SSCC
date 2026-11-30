@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { AppNav } from "@/components/AppNav";
+import { useToast } from "@/components/Toast";
 
 interface Reservation {
   id: string;
@@ -29,6 +30,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 export default function ReservaDetallePage() {
+  const { showToast } = useToast();
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const id = params?.id as string;
@@ -115,6 +117,7 @@ export default function ReservaDetallePage() {
         return;
       }
       await load();
+      showToast("Reserva cancelada", "success");
     } catch {
       setError("Error de conexión al cancelar la reserva.");
     }

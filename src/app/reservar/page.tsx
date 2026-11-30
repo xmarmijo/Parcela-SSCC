@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { calculateTotal, DEFAULT_PRICING, type AddOnSpacePrice } from "@/lib/pricing";
 import { AppNav } from "@/components/AppNav";
+import { useToast } from "@/components/Toast";
 
 interface FamilyMemberItem {
   id: string;
@@ -32,6 +33,7 @@ interface ExtraGuest {
 
 export default function ReservarPage() {
   const router = useRouter();
+  const { showToast } = useToast();
 
   // State
   const [date, setDate] = useState("");
@@ -204,6 +206,7 @@ export default function ReservarPage() {
       }
 
       setSuccessReservation(data);
+      showToast("Reserva creada exitosamente", "success");
     } catch (err: any) {
       setErrorMessage(err.message || "Error de conexión al enviar la reserva.");
     } finally {
