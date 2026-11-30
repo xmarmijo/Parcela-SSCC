@@ -12,6 +12,52 @@ const credentialsSchema = z.object({
   password: z.string().min(1),
 });
 
+export async function verifyCredentials(credentials: unknown): Promise<{
+  id: string;
+  email: string;
+  role: Role;
+} | null> {
+  const parsed = credentialsSchema.safeParse(credentials);
+  if (!parsed.success) {
+    return null;
+  }
+
+  const email = parsed.data.email.trim().toLowerCase();
+
+  // Rate limiting by email
+  const rateLimitKey = `login:${email}`;
+  const rateCheck = checkRateLimit(rateLimitKey);
+  if (!rateCheck.allowed) {
+    console.warn(`[Auth] Rate limit exceeded for ${email}. Locked until ${new Date(rateCheck.lockedUntil!).toISOString()}`);
+    return null;
+  }
+  const user = await prisma.user.findUnique({
+    where: { email },
+  });
+
+  if (!user || !user.passwordHash) {
+    return null;
+  }
+
+  const passwordsMatch = await bcrypt.compare(
+    parsed.data.password,
+    user.passwordHash
+  );
+
+  if (!passwordsMatch) {
+    return null;
+  }
+
+  // Reset rate limit on successful login
+  resetRateLimit(rateLimitKey);
+
+  return {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+  };
+}
+
 const nextAuth = NextAuth({
   ...authConfig,
   providers: [
@@ -22,40 +68,8 @@ const nextAuth = NextAuth({
         password: { label: "Contraseña", type: "password" },
       },
       async authorize(credentials) {
-        const parsed = credentialsSchema.safeParse(credentials);
-        if (!parsed.success) {
-          return null;
-        }
-
-        const email = parsed.data.email.trim().toLowerCase();
-
-        // Rate limiting by email
-        const rateLimitKey = `login:${email}`;
-        const rateCheck = checkRateLimit(rateLimitKey);
-        if (!rateCheck.allowed) {
-          console.warn(`[Auth] Rate limit exceeded for ${email}. Locked until ${new Date(rateCheck.lockedUntil!).toISOString()}`);
-          return null;
-        }
-        const user = await prisma.user.findUnique({
-          where: { email },
-        });
-
-        if (!user || !user.passwordHash) {
-          return null;
-        }
-
-        const passwordsMatch = await bcrypt.compare(
-          parsed.data.password,
-          user.passwordHash
-        );
-
-        if (!passwordsMatch) {
-          return null;
-        }
-
-        // Reset rate limit on successful login
-        resetRateLimit(rateLimitKey);
-
+        const user = await verifyCredentials(credentials);
+        if (!user) return null;
         return {
           id: user.id,
           email: user.email,
@@ -68,10 +82,36 @@ const nextAuth = NextAuth({
 
 export const { handlers, signIn, signOut } = nextAuth;
 
-export const auth = ((...args: any[]) => {
+import { headers } from "next/headers";
+import { jwtVerify } from "jose";
+
+export const auth = (async (...args: any[]) => {
   if ((globalThis as any).__mockSession !== undefined) {
     return (globalThis as any).__mockSession;
   }
+
+  // Support mobile Bearer JWT
+  try {
+    const h = await headers();
+    const authHeader = h.get("authorization");
+    if (authHeader?.startsWith("Bearer ")) {
+      const token = authHeader.slice(7);
+      const secret = new TextEncoder().encode(process.env.MOBILE_JWT_SECRET ?? "dev-only-insecure-secret");
+      const { payload } = await jwtVerify(token, secret);
+      if (payload?.sub && payload?.type === "access") {
+        return {
+          user: {
+            id: payload.sub as string,
+            email: payload.email as string,
+            role: payload.role as Role,
+          },
+        };
+      }
+    }
+  } catch {
+    // fall through to cookie session
+  }
+
   return (nextAuth.auth as any)(...args);
 }) as typeof nextAuth.auth;
 
