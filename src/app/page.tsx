@@ -1,8 +1,26 @@
 import Link from "next/link";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Parcela SSCC",
+  description: "Sistema de reservas exclusivo para las familias socias del Colegio Sagrados Corazones.",
+  url: "https://parcelasscc.vercel.app",
+  logo: "https://parcelasscc.vercel.app/logo-sscc-full.png",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    availableLanguage: "Spanish",
+  },
+};
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#FFFFFF]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Navbar */}
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
         <div className="flex items-center gap-2">

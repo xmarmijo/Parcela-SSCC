@@ -243,10 +243,18 @@ export default function ReservaDetallePage() {
               )}
               <Link
                 href="/mis-reservas"
-                className="rounded-lg border border-gray-300 bg-white px-6 py-2.5 font-medium text-gray-700 transition-colors hover:bg-[#FFFFFF]"
+                className="btn-secondary"
               >
                 Volver
               </Link>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`Reserva Parcela SSCC`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                Compartir por WhatsApp
+              </a>
             </div>
           </div>
         )}

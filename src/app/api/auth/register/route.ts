@@ -6,7 +6,9 @@ import { normalizeRut, isValidRut } from "@/lib/rut";
 
 const registerSchema = z.object({
   email: z.string().email("Formato de email inválido"),
-  password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres"),
+  password: z.string().min(8, "La contraseña debe tener al menos 8 caracteres")
+    .regex(/[A-Z]/, "Debe incluir al menos una mayúscula")
+    .regex(/[0-9]/, "Debe incluir al menos un número"),
   rut: z.string().min(1, "El RUT es obligatorio"),
 });
 
