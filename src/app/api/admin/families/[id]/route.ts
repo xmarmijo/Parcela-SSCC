@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { logAudit } from "@/lib/audit";
 
 const updateSchema = z.object({
   name: z.string().trim().min(1).optional(),
@@ -52,6 +53,7 @@ export async function PATCH(req: Request, context: RouteContext) {
     if (parsed.data.ownerRole && family.ownerId) {
       await prisma.user.update({ where: { id: family.ownerId }, data: { role: parsed.data.ownerRole } });
     }
+    logAudit("family.update", "family", id, session.user.id, `Nombre: ${parsed.data.name}, Rol owner: ${parsed.data.ownerRole}`);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Error:", error);

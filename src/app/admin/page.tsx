@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AppNav } from "@/components/AppNav";
 import { AdminNav } from "@/components/AdminNav";
+import { OnboardingTour } from "@/components/OnboardingTour";
 import Link from "next/link";
 
 export default function AdminDashboardPage() {
@@ -66,6 +67,7 @@ export default function AdminDashboardPage() {
       <div className="mx-auto max-w-6xl">
         <AppNav />
         <AdminNav />
+        <OnboardingTour />
         <h1 className="text-3xl font-extrabold tracking-tight text-[#1A3A5C]">Panel de Administración</h1>
         <p className="mt-1 text-sm text-gray-500">Resumen general de la parcela y estado de los servicios.</p>
 
