@@ -33,10 +33,20 @@ export async function POST() {
         where: { id: matchingMember.id },
         data: { userId },
       });
-      if (!matchingMember.family.ownerId) {
+      const familyHasOwner = !!matchingMember.family.ownerId;
+      if (!familyHasOwner) {
         await prisma.family.update({
           where: { id: matchingMember.family.id },
           data: { ownerId: userId },
+        });
+        await prisma.user.update({
+          where: { id: userId },
+          data: { isSocio: true, inscriptionPaid: true },
+        });
+      } else {
+        await prisma.user.update({
+          where: { id: userId },
+          data: { isSocio: false, inscriptionPaid: true },
         });
       }
     }

@@ -83,7 +83,7 @@ export async function POST(req: Request) {
         userId: null,
         OR: [{ email: normalizedEmail }, { rut: normalizedRut }],
       },
-      include: { family: true },
+      include: { family: { include: { owner: true } } },
     });
 
     if (matchingMember) {
@@ -91,10 +91,25 @@ export async function POST(req: Request) {
         where: { id: matchingMember.id },
         data: { userId: user.id },
       });
-      if (!matchingMember.family.ownerId) {
+
+      const familyHasOwner = !!matchingMember.family.ownerId;
+      const ownerIsSocio = matchingMember.family.owner?.isSocio ?? false;
+
+      if (!familyHasOwner) {
+        // User becomes the titular/socio of the family
         await prisma.family.update({
           where: { id: matchingMember.family.id },
           data: { ownerId: user.id },
+        });
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { isSocio: true, inscriptionPaid: true },
+        });
+      } else {
+        // User is a family member of an existing socio → no inscription needed
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { isSocio: false, inscriptionPaid: true },
         });
       }
     }
