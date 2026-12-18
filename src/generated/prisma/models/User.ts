@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  loginFailures: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  loginFailures: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -32,6 +42,10 @@ export type UserMinAggregateOutputType = {
   role: $Enums.Role | null
   isSocio: boolean | null
   inscriptionPaid: boolean | null
+  passwordResetToken: string | null
+  passwordResetExpires: Date | null
+  loginFailures: number | null
+  loginLockedUntil: Date | null
   createdAt: Date | null
 }
 
@@ -43,6 +57,10 @@ export type UserMaxAggregateOutputType = {
   role: $Enums.Role | null
   isSocio: boolean | null
   inscriptionPaid: boolean | null
+  passwordResetToken: string | null
+  passwordResetExpires: Date | null
+  loginFailures: number | null
+  loginLockedUntil: Date | null
   createdAt: Date | null
 }
 
@@ -54,10 +72,22 @@ export type UserCountAggregateOutputType = {
   role: number
   isSocio: number
   inscriptionPaid: number
+  passwordResetToken: number
+  passwordResetExpires: number
+  loginFailures: number
+  loginLockedUntil: number
   createdAt: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  loginFailures?: true
+}
+
+export type UserSumAggregateInputType = {
+  loginFailures?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -67,6 +97,10 @@ export type UserMinAggregateInputType = {
   role?: true
   isSocio?: true
   inscriptionPaid?: true
+  passwordResetToken?: true
+  passwordResetExpires?: true
+  loginFailures?: true
+  loginLockedUntil?: true
   createdAt?: true
 }
 
@@ -78,6 +112,10 @@ export type UserMaxAggregateInputType = {
   role?: true
   isSocio?: true
   inscriptionPaid?: true
+  passwordResetToken?: true
+  passwordResetExpires?: true
+  loginFailures?: true
+  loginLockedUntil?: true
   createdAt?: true
 }
 
@@ -89,6 +127,10 @@ export type UserCountAggregateInputType = {
   role?: true
   isSocio?: true
   inscriptionPaid?: true
+  passwordResetToken?: true
+  passwordResetExpires?: true
+  loginFailures?: true
+  loginLockedUntil?: true
   createdAt?: true
   _all?: true
 }
@@ -131,6 +173,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -161,6 +215,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -173,8 +229,14 @@ export type UserGroupByOutputType = {
   role: $Enums.Role
   isSocio: boolean
   inscriptionPaid: boolean
+  passwordResetToken: string | null
+  passwordResetExpires: Date | null
+  loginFailures: number
+  loginLockedUntil: Date | null
   createdAt: Date
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -205,6 +267,10 @@ export type UserWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   isSocio?: Prisma.BoolFilter<"User"> | boolean
   inscriptionPaid?: Prisma.BoolFilter<"User"> | boolean
+  passwordResetToken?: Prisma.StringNullableFilter<"User"> | string | null
+  passwordResetExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  loginFailures?: Prisma.IntFilter<"User"> | number
+  loginLockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   ownedFamily?: Prisma.XOR<Prisma.FamilyNullableScalarRelationFilter, Prisma.FamilyWhereInput> | null
   familyMember?: Prisma.FamilyMemberListRelationFilter
@@ -220,6 +286,10 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   isSocio?: Prisma.SortOrder
   inscriptionPaid?: Prisma.SortOrder
+  passwordResetToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordResetExpires?: Prisma.SortOrderInput | Prisma.SortOrder
+  loginFailures?: Prisma.SortOrder
+  loginLockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   ownedFamily?: Prisma.FamilyOrderByWithRelationInput
   familyMember?: Prisma.FamilyMemberOrderByRelationAggregateInput
@@ -238,6 +308,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   isSocio?: Prisma.BoolFilter<"User"> | boolean
   inscriptionPaid?: Prisma.BoolFilter<"User"> | boolean
+  passwordResetToken?: Prisma.StringNullableFilter<"User"> | string | null
+  passwordResetExpires?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  loginFailures?: Prisma.IntFilter<"User"> | number
+  loginLockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   ownedFamily?: Prisma.XOR<Prisma.FamilyNullableScalarRelationFilter, Prisma.FamilyWhereInput> | null
   familyMember?: Prisma.FamilyMemberListRelationFilter
@@ -253,10 +327,16 @@ export type UserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   isSocio?: Prisma.SortOrder
   inscriptionPaid?: Prisma.SortOrder
+  passwordResetToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordResetExpires?: Prisma.SortOrderInput | Prisma.SortOrder
+  loginFailures?: Prisma.SortOrder
+  loginLockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -270,6 +350,10 @@ export type UserScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   isSocio?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   inscriptionPaid?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  passwordResetToken?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  passwordResetExpires?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  loginFailures?: Prisma.IntWithAggregatesFilter<"User"> | number
+  loginLockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
@@ -281,6 +365,10 @@ export type UserCreateInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyCreateNestedOneWithoutOwnerInput
   familyMember?: Prisma.FamilyMemberCreateNestedManyWithoutUserInput
@@ -296,6 +384,10 @@ export type UserUncheckedCreateInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyUncheckedCreateNestedOneWithoutOwnerInput
   familyMember?: Prisma.FamilyMemberUncheckedCreateNestedManyWithoutUserInput
@@ -311,6 +403,10 @@ export type UserUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUpdateOneWithoutOwnerNestedInput
   familyMember?: Prisma.FamilyMemberUpdateManyWithoutUserNestedInput
@@ -326,6 +422,10 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUncheckedUpdateOneWithoutOwnerNestedInput
   familyMember?: Prisma.FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -341,6 +441,10 @@ export type UserCreateManyInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -352,6 +456,10 @@ export type UserUpdateManyMutationInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -363,6 +471,10 @@ export type UserUncheckedUpdateManyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -374,7 +486,15 @@ export type UserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   isSocio?: Prisma.SortOrder
   inscriptionPaid?: Prisma.SortOrder
+  passwordResetToken?: Prisma.SortOrder
+  passwordResetExpires?: Prisma.SortOrder
+  loginFailures?: Prisma.SortOrder
+  loginLockedUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  loginFailures?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -385,6 +505,10 @@ export type UserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   isSocio?: Prisma.SortOrder
   inscriptionPaid?: Prisma.SortOrder
+  passwordResetToken?: Prisma.SortOrder
+  passwordResetExpires?: Prisma.SortOrder
+  loginFailures?: Prisma.SortOrder
+  loginLockedUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -396,7 +520,15 @@ export type UserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   isSocio?: Prisma.SortOrder
   inscriptionPaid?: Prisma.SortOrder
+  passwordResetToken?: Prisma.SortOrder
+  passwordResetExpires?: Prisma.SortOrder
+  loginFailures?: Prisma.SortOrder
+  loginLockedUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  loginFailures?: Prisma.SortOrder
 }
 
 export type UserNullableScalarRelationFilter = {
@@ -423,6 +555,18 @@ export type EnumRoleFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -499,6 +643,10 @@ export type UserCreateWithoutOwnedFamilyInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   familyMember?: Prisma.FamilyMemberCreateNestedManyWithoutUserInput
   finesIssued?: Prisma.FineCreateNestedManyWithoutIssuedByInput
@@ -513,6 +661,10 @@ export type UserUncheckedCreateWithoutOwnedFamilyInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   familyMember?: Prisma.FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   finesIssued?: Prisma.FineUncheckedCreateNestedManyWithoutIssuedByInput
@@ -543,6 +695,10 @@ export type UserUpdateWithoutOwnedFamilyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   familyMember?: Prisma.FamilyMemberUpdateManyWithoutUserNestedInput
   finesIssued?: Prisma.FineUpdateManyWithoutIssuedByNestedInput
@@ -557,6 +713,10 @@ export type UserUncheckedUpdateWithoutOwnedFamilyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   familyMember?: Prisma.FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   finesIssued?: Prisma.FineUncheckedUpdateManyWithoutIssuedByNestedInput
@@ -571,6 +731,10 @@ export type UserCreateWithoutFamilyMemberInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyCreateNestedOneWithoutOwnerInput
   finesIssued?: Prisma.FineCreateNestedManyWithoutIssuedByInput
@@ -585,6 +749,10 @@ export type UserUncheckedCreateWithoutFamilyMemberInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyUncheckedCreateNestedOneWithoutOwnerInput
   finesIssued?: Prisma.FineUncheckedCreateNestedManyWithoutIssuedByInput
@@ -615,6 +783,10 @@ export type UserUpdateWithoutFamilyMemberInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUpdateOneWithoutOwnerNestedInput
   finesIssued?: Prisma.FineUpdateManyWithoutIssuedByNestedInput
@@ -629,6 +801,10 @@ export type UserUncheckedUpdateWithoutFamilyMemberInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUncheckedUpdateOneWithoutOwnerNestedInput
   finesIssued?: Prisma.FineUncheckedUpdateManyWithoutIssuedByNestedInput
@@ -643,6 +819,10 @@ export type UserCreateWithoutFinesIssuedInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyCreateNestedOneWithoutOwnerInput
   familyMember?: Prisma.FamilyMemberCreateNestedManyWithoutUserInput
@@ -657,6 +837,10 @@ export type UserUncheckedCreateWithoutFinesIssuedInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyUncheckedCreateNestedOneWithoutOwnerInput
   familyMember?: Prisma.FamilyMemberUncheckedCreateNestedManyWithoutUserInput
@@ -687,6 +871,10 @@ export type UserUpdateWithoutFinesIssuedInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUpdateOneWithoutOwnerNestedInput
   familyMember?: Prisma.FamilyMemberUpdateManyWithoutUserNestedInput
@@ -701,6 +889,10 @@ export type UserUncheckedUpdateWithoutFinesIssuedInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUncheckedUpdateOneWithoutOwnerNestedInput
   familyMember?: Prisma.FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -715,6 +907,10 @@ export type UserCreateWithoutAuditLogsInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyCreateNestedOneWithoutOwnerInput
   familyMember?: Prisma.FamilyMemberCreateNestedManyWithoutUserInput
@@ -729,6 +925,10 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   role?: $Enums.Role
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: string | null
+  passwordResetExpires?: Date | string | null
+  loginFailures?: number
+  loginLockedUntil?: Date | string | null
   createdAt?: Date | string
   ownedFamily?: Prisma.FamilyUncheckedCreateNestedOneWithoutOwnerInput
   familyMember?: Prisma.FamilyMemberUncheckedCreateNestedManyWithoutUserInput
@@ -759,6 +959,10 @@ export type UserUpdateWithoutAuditLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUpdateOneWithoutOwnerNestedInput
   familyMember?: Prisma.FamilyMemberUpdateManyWithoutUserNestedInput
@@ -773,6 +977,10 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   isSocio?: Prisma.BoolFieldUpdateOperationsInput | boolean
   inscriptionPaid?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordResetToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordResetExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginFailures?: Prisma.IntFieldUpdateOperationsInput | number
+  loginLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownedFamily?: Prisma.FamilyUncheckedUpdateOneWithoutOwnerNestedInput
   familyMember?: Prisma.FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -836,6 +1044,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: boolean
+  passwordResetExpires?: boolean
+  loginFailures?: boolean
+  loginLockedUntil?: boolean
   createdAt?: boolean
   ownedFamily?: boolean | Prisma.User$ownedFamilyArgs<ExtArgs>
   familyMember?: boolean | Prisma.User$familyMemberArgs<ExtArgs>
@@ -852,6 +1064,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: boolean
+  passwordResetExpires?: boolean
+  loginFailures?: boolean
+  loginLockedUntil?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -863,6 +1079,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: boolean
+  passwordResetExpires?: boolean
+  loginFailures?: boolean
+  loginLockedUntil?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -874,10 +1094,14 @@ export type UserSelectScalar = {
   role?: boolean
   isSocio?: boolean
   inscriptionPaid?: boolean
+  passwordResetToken?: boolean
+  passwordResetExpires?: boolean
+  loginFailures?: boolean
+  loginLockedUntil?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "rut" | "passwordHash" | "role" | "isSocio" | "inscriptionPaid" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "rut" | "passwordHash" | "role" | "isSocio" | "inscriptionPaid" | "passwordResetToken" | "passwordResetExpires" | "loginFailures" | "loginLockedUntil" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ownedFamily?: boolean | Prisma.User$ownedFamilyArgs<ExtArgs>
   familyMember?: boolean | Prisma.User$familyMemberArgs<ExtArgs>
@@ -904,6 +1128,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     role: $Enums.Role
     isSocio: boolean
     inscriptionPaid: boolean
+    passwordResetToken: string | null
+    passwordResetExpires: Date | null
+    loginFailures: number
+    loginLockedUntil: Date | null
     createdAt: Date
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -1339,6 +1567,10 @@ export interface UserFieldRefs {
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly isSocio: Prisma.FieldRef<"User", 'Boolean'>
   readonly inscriptionPaid: Prisma.FieldRef<"User", 'Boolean'>
+  readonly passwordResetToken: Prisma.FieldRef<"User", 'String'>
+  readonly passwordResetExpires: Prisma.FieldRef<"User", 'DateTime'>
+  readonly loginFailures: Prisma.FieldRef<"User", 'Int'>
+  readonly loginLockedUntil: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     

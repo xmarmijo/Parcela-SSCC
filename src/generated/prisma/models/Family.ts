@@ -421,10 +421,6 @@ export type FamilyUncheckedUpdateOneWithoutOwnerNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FamilyUpdateToOneWithWhereWithoutOwnerInput, Prisma.FamilyUpdateWithoutOwnerInput>, Prisma.FamilyUncheckedUpdateWithoutOwnerInput>
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type FamilyCreateNestedOneWithoutMembersInput = {
   create?: Prisma.XOR<Prisma.FamilyCreateWithoutMembersInput, Prisma.FamilyUncheckedCreateWithoutMembersInput>
   connectOrCreate?: Prisma.FamilyCreateOrConnectWithoutMembersInput

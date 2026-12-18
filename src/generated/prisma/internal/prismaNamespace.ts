@@ -1588,6 +1588,10 @@ export const UserScalarFieldEnum = {
   role: 'role',
   isSocio: 'isSocio',
   inscriptionPaid: 'inscriptionPaid',
+  passwordResetToken: 'passwordResetToken',
+  passwordResetExpires: 'passwordResetExpires',
+  loginFailures: 'loginFailures',
+  loginLockedUntil: 'loginLockedUntil',
   createdAt: 'createdAt'
 } as const
 
