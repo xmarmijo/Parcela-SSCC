@@ -31,7 +31,7 @@ describe("POST /api/auth/register", () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: "socio@example.com",
-        password: "password123",
+        password: "Password123",
         rut: "12.345.678-5",
       }),
     });
@@ -45,7 +45,7 @@ describe("POST /api/auth/register", () => {
     assert.strictEqual(body.user.id, "user-123");
     assert.strictEqual(createdData.role, "SOCIO");
     // Verify password was hashed (not plain text)
-    assert.notStrictEqual(createdData.passwordHash, "password123");
+    assert.notStrictEqual(createdData.passwordHash, "Password123");
   });
 
   it("devuelve 409 si el email ya existe", async () => {
@@ -62,7 +62,7 @@ describe("POST /api/auth/register", () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: "socio@example.com",
-        password: "password123",
+        password: "Password123",
         rut: "12.345.678-5",
       }),
     });

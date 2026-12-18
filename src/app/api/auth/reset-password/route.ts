@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
+import crypto from "node:crypto";
 import { prisma } from "@/lib/prisma";
 
 const schema = z.object({
@@ -18,9 +19,10 @@ export async function POST(req: Request) {
 
     const { token, password } = parsed.data;
 
+    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
     const user = await prisma.user.findFirst({
       where: {
-        passwordResetToken: token,
+        passwordResetToken: tokenHash,
         passwordResetExpires: { gt: new Date() },
       },
     });

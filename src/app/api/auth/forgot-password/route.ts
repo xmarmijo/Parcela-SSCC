@@ -25,11 +25,12 @@ export async function POST(req: Request) {
     }
 
     const token = crypto.randomUUID();
+    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
     const expires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
     await prisma.user.update({
       where: { id: user.id },
-      data: { passwordResetToken: token, passwordResetExpires: expires },
+      data: { passwordResetToken: tokenHash, passwordResetExpires: expires },
     });
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://parcelasscc.vercel.app";

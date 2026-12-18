@@ -49,6 +49,8 @@ model User {
   inscriptionPaid Boolean  @default(false)
   passwordResetToken   String?
   passwordResetExpires DateTime?
+  loginFailures        Int       @default(0)
+  loginLockedUntil     DateTime?
   createdAt       DateTime @default(now())
 
   // Back-reference: the family this user owns (populated via Family.ownerId)

@@ -4,7 +4,6 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { authConfig } from "@/lib/auth.config";
-import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit";
 import type { Role } from "@/generated/prisma/client";
 
 const credentialsSchema = z.object({
@@ -23,19 +22,15 @@ export async function verifyCredentials(credentials: unknown): Promise<{
   }
 
   const email = parsed.data.email.trim().toLowerCase();
-
-  // Rate limiting by email
-  const rateLimitKey = `login:${email}`;
-  const rateCheck = checkRateLimit(rateLimitKey);
-  if (!rateCheck.allowed) {
-    console.warn(`[Auth] Rate limit exceeded for ${email}. Locked until ${new Date(rateCheck.lockedUntil!).toISOString()}`);
-    return null;
-  }
   const user = await prisma.user.findUnique({
     where: { email },
   });
 
   if (!user || !user.passwordHash) {
+    return null;
+  }
+
+  if (user.loginLockedUntil && user.loginLockedUntil > new Date()) {
     return null;
   }
 
@@ -45,11 +40,21 @@ export async function verifyCredentials(credentials: unknown): Promise<{
   );
 
   if (!passwordsMatch) {
+    const failures = user.loginFailures + 1;
+    const lock = failures >= 5 ? new Date(Date.now() + 15 * 60 * 1000) : null;
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { loginFailures: lock ? 0 : failures, loginLockedUntil: lock },
+    });
     return null;
   }
 
-  // Reset rate limit on successful login
-  resetRateLimit(rateLimitKey);
+  if (user.loginFailures > 0 || user.loginLockedUntil) {
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { loginFailures: 0, loginLockedUntil: null },
+    });
+  }
 
   return {
     id: user.id,
